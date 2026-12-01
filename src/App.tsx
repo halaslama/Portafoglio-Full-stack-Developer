@@ -4,7 +4,7 @@ import {
   Database, Download, ExternalLink, FileCode2, FileSpreadsheet, Files,
   GraduationCap, Home, Languages, LayoutGrid, Mail, Menu, MonitorCog, ScanText,
   Share2, Sparkles, UserRound, UsersRound, Workflow, X, CalendarDays, MapPin,
-  Github, Linkedin, type LucideIcon
+  Github, Linkedin, Phone, type LucideIcon
 } from 'lucide-react'
 import {
   siBootstrap, siCss, siDotnet, siHtml5, siJavascript,
@@ -502,7 +502,11 @@ function ContattiSection() {
           <span className="availability"><span /> Disponibile per collaborazioni</span>
           <h2>Hai un processo da automatizzare o un’applicazione da realizzare?</h2>
           <p>Posso contribuire dalla raccolta dei requisiti allo sviluppo, test e supporto post-lancio.</p>
-          <a className="primary-button" href="mailto:slamahala@gmail.com"><Mail size={17} /> slamahala@gmail.com</a>
+          <div className="contact-actions">
+            <a className="primary-button" href="mailto:slamahala@pec.it"><Mail size={17} /> slamahala@pec.it</a>
+            <a className="secondary-button" href="tel:+393479510461"><Phone size={17} /> +39 347 951 0461</a>
+            <a className="secondary-button" href="mailto:slamahala@gmail.com"><Mail size={17} /> slamahala@gmail.com</a>
+          </div>
         </article>
         <div className="contact-links">
           <a className="card contact-link" href="https://github.com/halaslama" target="_blank" rel="noreferrer"><Github size={20} /><div><span>GitHub</span><strong>github.com/halaslama</strong></div><ChevronRight size={17} /></a>
