@@ -1,0 +1,396 @@
+import { useEffect, useState } from 'react'
+import {
+  BriefcaseBusiness, ChevronRight, Download, ExternalLink, GraduationCap,
+  Home, Languages, LayoutGrid, Mail, Menu, MonitorCog, UserRound, X,
+  ArrowLeft, CalendarDays, MapPin, Github, Linkedin
+} from 'lucide-react'
+import { projects, type ProjectCategory } from './data'
+
+const cvUrl = `${import.meta.env.BASE_URL}Hala_Slama_CV_Power_Platform_Developer_2026-11.pdf`
+
+const navItems = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'profilo', label: 'Profilo', icon: UserRound },
+  { id: 'competenze', label: 'Competenze', icon: MonitorCog },
+  { id: 'esperienza', label: 'Esperienza', icon: BriefcaseBusiness },
+  { id: 'progetti', label: 'Progetti', icon: LayoutGrid },
+  { id: 'formazione', label: 'Formazione e certificazioni', icon: GraduationCap },
+  { id: 'lingue', label: 'Lingue', icon: Languages },
+  { id: 'contatti', label: 'Contatti', icon: Mail },
+]
+
+function getHash() {
+  const hash = window.location.hash.replace(/^#/, '')
+  return hash || 'home'
+}
+
+function App() {
+  const [route, setRoute] = useState(getHash())
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(getHash())
+      setMenuOpen(false)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const detailSlug = route.startsWith('progetti/') ? route.slice('progetti/'.length) : null
+  const activeNav = detailSlug ? 'progetti' : navItems.find(item => item.id === route)?.id || 'home'
+
+  return (
+    <div className="app-shell">
+      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+        <div className="brand-row">
+          <a className="brand" href="#home" aria-label="Torna alla Home">hala<span>.</span></a>
+          <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Chiudi menu"><X size={20} /></button>
+        </div>
+        <nav className="side-nav" aria-label="Navigazione principale">
+          {navItems.map(({ id, label, icon: Icon }) => (
+            <a key={id} href={`#${id}`} className={activeNav === id ? 'active' : ''}>
+              <Icon size={18} strokeWidth={1.8} />
+              <span>{label}</span>
+            </a>
+          ))}
+        </nav>
+        <a className="download-button" href={cvUrl} download>
+          <Download size={17} /> Scarica CV
+        </a>
+      </aside>
+      {menuOpen && <button className="backdrop" onClick={() => setMenuOpen(false)} aria-label="Chiudi menu" />}
+
+      <main className="main-area">
+        <header className="topbar">
+          <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Apri menu"><Menu size={22} /></button>
+          <span>PORTFOLIO</span>
+          <span className="topbar-dot" />
+          <span>2026</span>
+        </header>
+
+        <div className="content">
+          {detailSlug ? (
+            <ProjectDetail slug={detailSlug} />
+          ) : (
+            <>
+              {route === 'home' && <HomeSection />}
+              {route === 'profilo' && <ProfiloSection />}
+              {route === 'competenze' && <CompetenzeSection />}
+              {route === 'esperienza' && <EsperienzaSection />}
+              {route === 'progetti' && <ProgettiSection />}
+              {route === 'formazione' && <FormazioneSection />}
+              {route === 'lingue' && <LingueSection />}
+              {route === 'contatti' && <ContattiSection />}
+            </>
+          )}
+        </div>
+
+        <footer className="footer">
+          <span>© 2026 Hala Slama</span>
+          <span>Full Stack Web & Power Platform Developer</span>
+        </footer>
+      </main>
+    </div>
+  )
+}
+
+function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
+  return (
+    <header className="section-heading">
+      <div className="eyebrow">{eyebrow}</div>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </header>
+  )
+}
+
+function HomeSection() {
+  const featured = projects.filter(p =>
+    ['confronto-alert-epd', 'fiber-project-management', 'noleggio-auto-tangeri'].includes(p.slug)
+  )
+  return (
+    <div className="home-section">
+      <section className="hero">
+        <div className="hero-copy">
+          <span className="availability"><span /> Disponibile per collaborazioni</span>
+          <h1>Hala Slama</h1>
+          <h2>Full Stack Web Developer | Power Platform & Copilot</h2>
+          <p>Sviluppo applicazioni web e soluzioni Microsoft Power Platform per automatizzare processi, gestire documenti e integrare agenti Copilot nei flussi di lavoro.</p>
+          <div className="hero-actions">
+            <a className="primary-button" href="#progetti">Esplora i progetti <ChevronRight size={17} /></a>
+            <a className="secondary-button" href={cvUrl} download><Download size={17} /> Scarica CV</a>
+          </div>
+        </div>
+        <div className="hero-mark" aria-hidden="true">
+          <div className="ai-stage">
+            <div className="ai-glow" />
+            <div className="ai-orbit orbit-a" />
+            <div className="ai-orbit orbit-b" />
+            <div className="ai-orbit orbit-c" />
+            <div className="ai-core">
+              <div className="ai-core-grid" />
+              <span>AI</span>
+            </div>
+            <div className="data-card data-card-one"><strong>Agenti intelligenti</strong></div>
+            <div className="data-card data-card-two"><strong>Automazioni</strong></div>
+            <div className="data-card data-card-three"><strong>Analisi</strong></div>
+            <div className="data-card data-card-five"><strong>Apps</strong></div>
+            <span className="signal-dot dot-one" />
+            <span className="signal-dot dot-two" />
+            <span className="signal-dot dot-three" />
+            <span className="signal-dot dot-four" />
+          </div>
+        </div>
+      </section>
+      <section>
+        <div className="section-title-row">
+          <div><span>In evidenza</span><h2>Progetti selezionati</h2></div>
+          <a href="#progetti">Tutti i progetti <ChevronRight size={16} /></a>
+        </div>
+        <div className="project-grid">
+          {featured.map(project => <ProjectCard key={project.slug} project={project} />)}
+        </div>
+      </section>
+      <section className="tech-banner" aria-label="Tecnologia, automazione e intelligenza artificiale">
+        <div className="tech-banner-copy">
+          <span>Dal processo all’esperienza digitale</span>
+          <h2>App intelligenti. Automazioni efficaci. Dati utili.</h2>
+          <a href="#progetti">Scopri cosa realizzo <ChevronRight size={16} /></a>
+        </div>
+        <div className="tech-banner-visual" aria-hidden="true">
+          <div className="tech-node node-core"><span>AI</span></div>
+          <div className="tech-node node-one">API</div>
+          <div className="tech-node node-two">APP</div>
+          <div className="tech-node node-three">DATA</div>
+          <div className="tech-node node-four">FLOW</div>
+          <div className="tech-line line-one" />
+          <div className="tech-line line-two" />
+          <div className="tech-line line-three" />
+          <div className="tech-line line-four" />
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function ProfiloSection() {
+  return (
+    <>
+      <SectionHeading eyebrow="Chi sono" title="Profilo" intro="Power Platform & AI Developer orientata alla trasformazione digitale." />
+      <article className="profile-card card">
+        <div className="profile-accent" />
+        <p>Power Platform & AI Developer specializzata nello sviluppo di soluzioni intelligenti e scalabili su Microsoft 365, con forte focus su automazione avanzata e integrazione AI.</p>
+        <p>Progetto sistemi end-to-end che combinano Copilot Agents, workflow automatizzati, applicazioni business e portali web per digitalizzare processi complessi e migliorare l’efficienza operativa.</p>
+        <div className="detail-pills">
+          <span><MapPin size={15} /> 06034, Foligno</span>
+          <span><CalendarDays size={15} /> Libera professionista con Partita IVA</span>
+        </div>
+      </article>
+    </>
+  )
+}
+
+function CompetenzeSection() {
+  const web = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'C#', '.NET', 'React', 'Node.js', 'Bootstrap', 'SQL']
+  const microsoft = ['Power Apps', 'Power Automate Cloud', 'Power Automate Desktop', 'Power Pages', 'Power BI', 'Copilot Studio', 'AI Builder', 'SharePoint', 'Dynamics 365']
+  const methods = ['OCR & Document AI', 'Raccolta requisiti', 'Analisi e ottimizzazione processi', 'Consulenza digitale', 'Gestione clienti', 'Supporto post-lancio']
+  return (
+    <>
+      <SectionHeading eyebrow="Le mie competenze" title="Competenze" intro="Tecnologie e metodi per creare prodotti utili e processi più efficienti." />
+      <div className="skills-layout">
+        <SkillCard title="Web development" items={web} tone="lavender" />
+        <SkillCard title="Microsoft & AI" items={microsoft} tone="green" />
+        <SkillCard title="Business & delivery" items={methods} tone="pink" />
+      </div>
+    </>
+  )
+}
+
+function SkillCard({ title, items, tone }: { title: string; items: string[]; tone: string }) {
+  return (
+    <article className={`card skill-card ${tone}`}>
+      <h2>{title}</h2>
+      <div className="skill-list">{items.map(item => <span key={item}>{item}</span>)}</div>
+    </article>
+  )
+}
+
+function EsperienzaSection() {
+  const experiences = [
+    { date: 'Febbraio 2026 – in corso', role: 'Web Developer & Power Platform Developer', company: 'Freelance / Partita IVA', text: 'Sviluppo di soluzioni digitali personalizzate, automazione dei processi e integrazione AI per aziende.' },
+    { date: 'Giugno 2025 – Aprile 2026', role: 'Software Developer', company: 'Consulting AX & BI, Btree — Tirocinio extracurricolare', text: 'Power Apps, Power Automate, Power Pages e Power BI con tecnologie AI. Sviluppo di agenti Copilot, analisi documentale OCR e workflow integrati con Dynamics 365, SharePoint ed Excel.' },
+    { date: '2020 – 2025', role: 'Sviluppatrice Freelance', company: 'Web design e sviluppo', text: 'Siti responsive con HTML, CSS, Bootstrap e JavaScript. API REST, interfacce dinamiche, automazioni digitali, supporto tecnico e siti multilingue.' },
+    { date: 'Dicembre 2016 – Febbraio 2019', role: 'Assistente Amministrativo', company: 'BLS — Consolato Spagnolo, Tétouan', text: 'Gestione richieste di visto, coordinamento documentale con il Consolato, assistenza clienti e Outlook.' },
+    { date: 'Novembre 2011 – Novembre 2016', role: 'Agente Amministrativo', company: 'VFS Global — Consolato Spagnolo, Tétouan', text: 'Domande Schengen, sistema Acceda, gestione appuntamenti e ottimizzazione dei flussi operativi.' },
+  ]
+  return (
+    <>
+      <SectionHeading eyebrow="Percorso professionale" title="Esperienza" intro="Dal supporto operativo allo sviluppo di soluzioni web e Microsoft." />
+      <div className="timeline">
+        {experiences.map((item, index) => (
+          <article className="timeline-item" key={item.role + item.date}>
+            <div className="timeline-marker">{String(index + 1).padStart(2, '0')}</div>
+            <div className="card timeline-card">
+              <span className="date">{item.date}</span>
+              <h2>{item.role}</h2>
+              <h3>{item.company}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function ProgettiSection() {
+  const [filter, setFilter] = useState<'Tutti' | ProjectCategory>('Tutti')
+  const filtered = filter === 'Tutti' ? projects : projects.filter(project => project.category === filter)
+  return (
+    <>
+      <SectionHeading eyebrow="Portfolio" title="Progetti" intro="Soluzioni Power Platform, applicazioni web e automazioni documentate." />
+      <div className="filters" aria-label="Filtra progetti">
+        {(['Tutti', 'Power Platform', 'Siti e applicazioni web'] as const).map(option => (
+          <button key={option} className={filter === option ? 'active' : ''} onClick={() => setFilter(option)}>{option}</button>
+        ))}
+      </div>
+      <div className="project-grid">
+        {filtered.map(project => <ProjectCard key={project.slug} project={project} />)}
+      </div>
+    </>
+  )
+}
+
+function ProjectCard({ project }: { project: typeof projects[number] }) {
+  return (
+    <article className="card project-card">
+      <div className="project-card-top">
+        <span className={project.category === 'Power Platform' ? 'tag lavender-tag' : 'tag pink-tag'}>{project.category}</span>
+        <span className="status">{project.status}</span>
+      </div>
+      <h2>{project.title}</h2>
+      <p>{project.description}</p>
+      <div className="tech-list">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+      <a className="project-link" href={`#progetti/${project.slug}`}>Vedi progetto <ChevronRight size={16} /></a>
+    </article>
+  )
+}
+
+function ProjectDetail({ slug }: { slug: string }) {
+  const project = projects.find(item => item.slug === slug)
+  if (!project) {
+    return (
+      <div className="card not-found">
+        <h1>Progetto non trovato</h1>
+        <a className="primary-button" href="#progetti"><ArrowLeft size={17} /> Torna ai progetti</a>
+      </div>
+    )
+  }
+  return (
+    <div className="project-detail">
+      <a className="back-link" href="#progetti"><ArrowLeft size={16} /> Tutti i progetti</a>
+      <header className="detail-heading">
+        <div>
+          <span className="tag lavender-tag">{project.category}</span>
+          <h1>{project.title}</h1>
+          <p>{project.description}</p>
+        </div>
+        <span className="status-large">{project.status}</span>
+      </header>
+      <div className="detail-grid">
+        <DetailBlock title="Esigenza" text={project.need} />
+        <DetailBlock title="Il mio contributo" text={project.contribution} />
+        <DetailBlock title="Funzionamento" text={project.operation} />
+        <DetailBlock title="Risultato" text={project.result} />
+      </div>
+      <section className="detail-footer-card card">
+        <div>
+          <span>Tecnologie utilizzate</span>
+          <div className="tech-list">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+        </div>
+        <div className="detail-actions">
+          {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>}
+          <button className="secondary-button" disabled><ExternalLink size={17} /> Demo non disponibile</button>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function DetailBlock({ title, text }: { title: string; text: string }) {
+  return <article className="card detail-block"><h2>{title}</h2><p>{text}</p></article>
+}
+
+function FormazioneSection() {
+  const education = [
+    { date: 'Marzo 2025 – Maggio 2025', title: 'Diploma di Qualifica Developer Full Stack', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Object-Oriented, C#, .NET, database, cybersecurity, IoT e principi di AI.' },
+    { date: 'Gennaio 2024 – Aprile 2024', title: 'Certificato di Frequenza Web Designer (FAD)', place: 'Ced Service — Marche', text: 'Siti web, HTML, CSS, basi di JavaScript e software di design.' },
+    { date: '2026', title: 'Certificato di Inglese B2', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Certificazione di competenza linguistica livello B2.' },
+    { date: '2021', title: 'Certificato di Perfezionamento della Lingua Italiana — B1/B2', place: 'Università per Stranieri di Perugia', text: 'Perfezionamento della lingua italiana.' },
+    { date: '2008 – 2010', title: 'Diploma di Tecnico Specializzato in Reti Informatiche', place: 'OFPPT — Istituto Specializzato di Tecnologia Applicata, Tétouan', text: 'Percorso tecnico in reti informatiche.' },
+    { date: '2007 – 2008', title: 'Diploma di Maturità Scientifica', place: 'Liceo Charif Idrissi — Tétouan', text: 'Diploma di scuola secondaria scientifica.' },
+  ]
+  return (
+    <>
+      <SectionHeading eyebrow="Apprendimento continuo" title="Formazione e certificazioni" intro="Percorsi tecnici, formazione digitale e competenze linguistiche certificate." />
+      <div className="education-grid">
+        {education.map(item => (
+          <article className="card education-card" key={item.title}>
+            <span className="date">{item.date}</span>
+            <h2>{item.title}</h2>
+            <h3>{item.place}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function LingueSection() {
+  const languages = [
+    { name: 'Arabo', level: 'Lingua madre', score: 100 },
+    { name: 'Italiano', level: 'C1 — Avanzato', score: 82 },
+    { name: 'Francese', level: 'C1 — Avanzato', score: 82 },
+    { name: 'Spagnolo', level: 'C1 — Avanzato', score: 82 },
+    { name: 'Inglese', level: 'B2 — Intermedio', score: 68 },
+  ]
+  return (
+    <>
+      <SectionHeading eyebrow="Lingue" title="Comunicazione" intro="Competenze multilingue per lavorare con persone e aziende in contesti diversi." />
+      <div className="language-grid">
+        {languages.map(language => (
+          <article className="card language-card" key={language.name}>
+            <div><h2>{language.name}</h2><span>{language.level}</span></div>
+            <div className="language-bar"><span style={{ width: `${language.score}%` }} /></div>
+          </article>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function ContattiSection() {
+  return (
+    <>
+      <SectionHeading eyebrow="Parliamo" title="Contatti" intro="Per progetti web, automazioni Microsoft 365, Copilot e consulenza digitale." />
+      <div className="contact-grid">
+        <article className="card contact-main">
+          <span className="availability"><span /> Disponibile per collaborazioni</span>
+          <h2>Hai un processo da automatizzare o un’applicazione da realizzare?</h2>
+          <p>Posso contribuire dalla raccolta dei requisiti allo sviluppo, test e supporto post-lancio.</p>
+          <a className="primary-button" href="mailto:slamahala@gmail.com"><Mail size={17} /> slamahala@gmail.com</a>
+        </article>
+        <div className="contact-links">
+          <a className="card contact-link" href="https://github.com/halaslama" target="_blank" rel="noreferrer"><Github size={20} /><div><span>GitHub</span><strong>github.com/halaslama</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="https://www.linkedin.com/in/hala-slama-b87505133" target="_blank" rel="noreferrer"><Linkedin size={20} /><div><span>LinkedIn</span><strong>Profilo professionale</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href={cvUrl} download><Download size={20} /><div><span>Curriculum</span><strong>Scarica il PDF</strong></div><ChevronRight size={17} /></a>
+        </div>
+      </div>
+    </>
+  )
+}
+
+export default App
