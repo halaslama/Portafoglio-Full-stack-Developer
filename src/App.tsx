@@ -157,7 +157,7 @@ function HomeSection() {
           <span className="availability"><span /> Disponibile per collaborazioni</span>
           <h1>Hala Slama</h1>
           <h2>Full Stack Web Developer | Power Platform & Copilot</h2>
-          <p>Sviluppo applicazioni web e soluzioni Microsoft Power Platform per automatizzare processi, gestire documenti e integrare agenti Copilot nei flussi di lavoro.</p>
+          <p>Con 6 anni di esperienza nello sviluppo Full Stack e 2 anni su Microsoft Power Platform, realizzo applicazioni web e automazioni di processo. Integro la gestione documentale e agenti Copilot per trasformare esigenze operative in soluzioni digitali concrete.</p>
           <div className="hero-actions">
             <a className="primary-button" href="#progetti">Esplora i progetti <ChevronRight size={17} /></a>
             <a className="secondary-button" href={cvUrl} download><Download size={17} /> Scarica CV</a>
