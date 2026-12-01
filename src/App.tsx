@@ -147,7 +147,7 @@ function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: str
 
 function HomeSection() {
   const featured = projects.filter(p =>
-    ['confronto-alert-epd', 'fiber-project-management', 'noleggio-auto-tangeri'].includes(p.slug)
+    ['confronto-alert-epd', 'fiber-project-management', 'teamcar'].includes(p.slug)
   )
   return (
     <div className="home-section">
@@ -286,7 +286,7 @@ function EsperienzaSection() {
 
 function ProgettiSection() {
   const [filter, setFilter] = useState<'Tutti' | ProjectCategory>('Tutti')
-  const featuredOrder = ['confronto-alert-epd', 'fiber-project-management', 'noleggio-auto-tangeri']
+  const featuredOrder = ['confronto-alert-epd', 'fiber-project-management', 'teamcar']
   const filtered = (filter === 'Tutti' ? [...projects] : projects.filter(project => project.category === filter))
     .sort((a, b) => {
       const aOrder = featuredOrder.indexOf(a.slug)

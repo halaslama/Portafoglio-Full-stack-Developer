@@ -157,18 +157,6 @@ export const projects: Project[] = [
     result: 'La soluzione documentata centralizza le informazioni e migliora la tracciabilità dalla creazione alla chiusura delle commesse.',
   },
   {
-    slug: 'noleggio-auto-tangeri',
-    title: 'Sito noleggio auto a Tangeri',
-    category: 'Siti e applicazioni web',
-    description: 'Sito multilingue in francese, arabo e spagnolo con modulo di prenotazione.',
-    technologies: ['HTML', 'CSS', 'Bootstrap', 'JavaScript'],
-    status: 'Progetto personale',
-    need: 'Presentare una flotta e consentire richieste di prenotazione in più lingue.',
-    contribution: 'Sviluppo frontend responsive, gestione dei contenuti multilingue e interazione del modulo di prenotazione.',
-    operation: 'Le pagine sono organizzate per lingua e consentono la consultazione dei contenuti e l’invio delle richieste attraverso il modulo.',
-    result: 'Esperienza web multilingue pensata per utenti locali e internazionali.',
-  },
-  {
     slug: 'portfolio-geometra',
     title: 'Portfolio geometra multilingue',
     category: 'Siti e applicazioni web',
