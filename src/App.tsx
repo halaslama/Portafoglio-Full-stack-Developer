@@ -1,12 +1,50 @@
 import { useEffect, useState } from 'react'
 import {
-  BriefcaseBusiness, ChevronRight, Download, ExternalLink, GraduationCap,
-  Home, Languages, LayoutGrid, Mail, Menu, MonitorCog, UserRound, X,
-  ArrowLeft, CalendarDays, MapPin, Github, Linkedin
+  AppWindow, ArrowLeft, BarChart3, BriefcaseBusiness, ChevronRight, CodeXml,
+  Database, Download, ExternalLink, FileCode2, FileSpreadsheet, Files,
+  GraduationCap, Home, Languages, LayoutGrid, Mail, Menu, MonitorCog, ScanText,
+  Share2, Sparkles, UserRound, UsersRound, Workflow, X, CalendarDays, MapPin,
+  Github, Linkedin, type LucideIcon
 } from 'lucide-react'
+import {
+  siBootstrap, siCss, siDotnet, siHtml5, siJavascript,
+  siGooglemaps, siNodedotjs, siReact, siTypescript, type SimpleIcon
+} from 'simple-icons'
 import { projects, type ProjectCategory } from './data'
 
 const cvUrl = `${import.meta.env.BASE_URL}Hala_Slama_CV_Power_Platform_Developer_2026-11.pdf`
+
+const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; mark: string; color: string }> = {
+  'Power Automate': { glyph: Workflow, mark: 'PA', color: '#2693FF' },
+  'Power Automate Desktop': { glyph: Workflow, mark: 'PA', color: '#2693FF' },
+  SharePoint: { glyph: Share2, mark: 'S', color: '#038387' },
+  'AI Builder': { glyph: Sparkles, mark: 'AI', color: '#C45CCB' },
+  Outlook: { glyph: Mail, mark: 'O', color: '#1686D9' },
+  'Power Apps': { glyph: AppWindow, mark: 'P', color: '#D34AB5' },
+  'Canvas App': { glyph: AppWindow, mark: 'CA', color: '#9B6AD6' },
+  HTML: { icon: siHtml5, mark: '5', color: '#E34F26' },
+  CSS: { icon: siCss, mark: 'CSS', color: '#663399' },
+  Bootstrap: { icon: siBootstrap, mark: 'B', color: '#7952B3' },
+  JavaScript: { icon: siJavascript, mark: 'JS', color: '#F7DF1E' },
+  TypeScript: { icon: siTypescript, mark: 'TS', color: '#3178C6' },
+  React: { icon: siReact, mark: 'R', color: '#61DAFB' },
+  'Node.js': { icon: siNodedotjs, mark: 'N', color: '#5FA04E' },
+  '.NET': { icon: siDotnet, mark: '.NET', color: '#512BD4' },
+  'Copilot Studio': { glyph: Sparkles, mark: 'CS', color: '#A78BFA' },
+  'Office Scripts': { glyph: FileCode2, mark: 'OS', color: '#D83B01' },
+  Excel: { glyph: FileSpreadsheet, mark: 'X', color: '#217346' },
+  Word: { glyph: Files, mark: 'W', color: '#185ABD' },
+  'Adaptive Card': { glyph: AppWindow, mark: 'AC', color: '#8B5CF6' },
+  Teams: { glyph: UsersRound, mark: 'T', color: '#6264A7' },
+  'Power BI': { glyph: BarChart3, mark: 'BI', color: '#F2C811' },
+  'Google Maps': { icon: siGooglemaps, mark: 'G', color: '#4285F4' },
+  Dataverse: { glyph: Database, mark: 'DV', color: '#7353BA' },
+  'Document analysis': { glyph: ScanText, mark: 'DA', color: '#B36AE2' },
+  AI: { glyph: Sparkles, mark: 'AI', color: '#B36AE2' },
+  PDF: { glyph: Files, mark: 'PDF', color: '#F04452' },
+  'C#': { mark: 'C#', color: '#9B4F96' },
+  SQL: { mark: 'SQL', color: '#4285A5' },
+}
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
@@ -247,7 +285,13 @@ function EsperienzaSection() {
 
 function ProgettiSection() {
   const [filter, setFilter] = useState<'Tutti' | ProjectCategory>('Tutti')
-  const filtered = filter === 'Tutti' ? projects : projects.filter(project => project.category === filter)
+  const featuredOrder = ['confronto-alert-epd', 'fiber-project-management', 'noleggio-auto-tangeri']
+  const filtered = (filter === 'Tutti' ? [...projects] : projects.filter(project => project.category === filter))
+    .sort((a, b) => {
+      const aOrder = featuredOrder.indexOf(a.slug)
+      const bOrder = featuredOrder.indexOf(b.slug)
+      return (aOrder < 0 ? featuredOrder.length : aOrder) - (bOrder < 0 ? featuredOrder.length : bOrder)
+    })
   return (
     <>
       <SectionHeading eyebrow="Portfolio" title="Progetti" intro="Soluzioni Power Platform, applicazioni web e automazioni documentate." />
@@ -267,14 +311,69 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
   return (
     <article className="card project-card">
       <div className="project-card-top">
-        <span className={project.category === 'Power Platform' ? 'tag lavender-tag' : 'tag pink-tag'}>{project.category}</span>
+        <ProjectCategoryTag category={project.category} />
         <span className="status">{project.status}</span>
       </div>
       <h2>{project.title}</h2>
       <p>{project.description}</p>
-      <div className="tech-list">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+      <TechList technologies={project.technologies} />
       <a className="project-link" href={`#progetti/${project.slug}`}>Vedi progetto <ChevronRight size={16} /></a>
     </article>
+  )
+}
+
+function ProjectCategoryTag({ category }: { category: ProjectCategory }) {
+  return (
+    <span className={category === 'Power Platform' ? 'tag lavender-tag' : 'tag pink-tag'}>
+      {category === 'Power Platform' ? <MicrosoftMark /> : <CodeXml size={15} />}
+      {category}
+    </span>
+  )
+}
+
+function MicrosoftMark() {
+  return (
+    <svg className="microsoft-mark" viewBox="0 0 23 23" aria-hidden="true">
+      <rect x="1" y="1" width="10" height="10" fill="#F25022" />
+      <rect x="12" y="1" width="10" height="10" fill="#7FBA00" />
+      <rect x="1" y="12" width="10" height="10" fill="#00A4EF" />
+      <rect x="12" y="12" width="10" height="10" fill="#FFB900" />
+    </svg>
+  )
+}
+
+function TechList({ technologies }: { technologies: string[] }) {
+  return (
+    <div className="tech-list">
+      {technologies.map(tech => {
+        const brand = technologyLogos[tech]
+        return (
+          <span className="tech-badge" key={tech}>
+            {brand?.icon ? (
+              <svg className="tech-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill={`#${brand.icon.hex}`} d={brand.icon.path} />
+              </svg>
+            ) : brand?.glyph ? (
+              <span className="tech-glyph" style={{ color: brand.color }} aria-hidden="true">
+                <brand.glyph size={16} strokeWidth={2.2} />
+              </span>
+            ) : (
+              <span
+                className="tech-logo-mark"
+                style={{
+                  color: brand?.color || '#C4B5FD',
+                  backgroundColor: `${brand?.color || '#C4B5FD'}22`,
+                }}
+                aria-hidden="true"
+              >
+                {brand?.mark || tech.slice(0, 2).toUpperCase()}
+              </span>
+            )}
+            <span>{tech}</span>
+          </span>
+        )
+      })}
+    </div>
   )
 }
 
@@ -293,12 +392,18 @@ function ProjectDetail({ slug }: { slug: string }) {
       <a className="back-link" href="#progetti"><ArrowLeft size={16} /> Tutti i progetti</a>
       <header className="detail-heading">
         <div>
-          <span className="tag lavender-tag">{project.category}</span>
+          <ProjectCategoryTag category={project.category} />
           <h1>{project.title}</h1>
           <p>{project.description}</p>
         </div>
         <span className="status-large">{project.status}</span>
       </header>
+      {project.image && (
+        <figure className="project-visual card">
+          <img src={`${import.meta.env.BASE_URL}${project.image.src}`} alt={project.image.alt} />
+          <figcaption>Schema del progetto</figcaption>
+        </figure>
+      )}
       <div className="detail-grid">
         <DetailBlock title="Esigenza" text={project.need} />
         <DetailBlock title="Il mio contributo" text={project.contribution} />
@@ -308,7 +413,7 @@ function ProjectDetail({ slug }: { slug: string }) {
       <section className="detail-footer-card card">
         <div>
           <span>Tecnologie utilizzate</span>
-          <div className="tech-list">{project.technologies.map(tech => <span key={tech}>{tech}</span>)}</div>
+          <TechList technologies={project.technologies} />
         </div>
         <div className="detail-actions">
           {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>}
