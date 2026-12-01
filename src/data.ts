@@ -13,6 +13,7 @@ export type Project = {
   result: string
   image?: { src: string; alt: string }
   github?: string
+  demo?: string
 }
 
 export const projects: Project[] = [
@@ -166,5 +167,33 @@ export const projects: Project[] = [
     contribution: 'Sviluppo frontend responsive, gestione dei contenuti multilingue e interazione del modulo di prenotazione.',
     operation: 'Le pagine sono organizzate per lingua e consentono la consultazione dei contenuti e l’invio delle richieste attraverso il modulo.',
     result: 'Esperienza web multilingue pensata per utenti locali e internazionali.',
+  },
+  {
+    slug: 'portfolio-geometra',
+    title: 'Portfolio geometra multilingue',
+    category: 'Siti e applicazioni web',
+    description: 'Template responsive per un portfolio professionale, con progetti, curriculum e interfaccia in sette lingue.',
+    technologies: ['React', 'TypeScript', 'Vite', 'CSS'],
+    status: 'Demo',
+    need: 'Presentare in modo chiaro competenze, curriculum e progetti di un professionista del settore tecnico.',
+    contribution: 'Ho realizzato un template portfolio con navigazione multilingue, pagine di dettaglio e contenuti configurabili.',
+    operation: 'Il sito supporta italiano, inglese, francese, tedesco, arabo, spagnolo e lussemburghese; l’arabo attiva il layout RTL. Include sezioni per profilo, esperienze, formazione, progetti e download del CV.',
+    result: 'Demo pubblica configurata per GitHub Pages. Il repository è pubblicato come template riutilizzabile.',
+    github: 'https://github.com/halaslama/portfolio-geometra',
+    demo: 'https://halaslama.github.io/portfolio-geometra/',
+  },
+  {
+    slug: 'artmonie',
+    title: 'ArtMonie — candele artigianali',
+    category: 'Siti e applicazioni web',
+    description: 'Sito vetrina responsive per candele personalizzate, con contenuti multilingue e layout RTL in arabo.',
+    technologies: ['React', 'JavaScript', 'Vite', 'CSS'],
+    status: 'Demo',
+    need: 'Creare una vetrina digitale per presentare prodotti artigianali e raccogliere richieste di contatto o prenotazione.',
+    contribution: 'Ho sviluppato l’interfaccia responsive, le viste dei prodotti e la localizzazione in cinque lingue.',
+    operation: 'Il sito offre contenuti in francese, italiano, spagnolo, inglese e arabo, con layout RTL per l’arabo. Testi e immagini dei prodotti sono dimostrativi. I moduli di contatto e richiesta non inviano né salvano dati finché non viene configurato un endpoint backend.',
+    result: 'Demo online; non include gestione ordini, disponibilità o richieste persistenti.',
+    github: 'https://github.com/halaslama/artmonie',
+    demo: 'https://halaslama.github.io/artmonie/',
   },
 ]

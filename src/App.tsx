@@ -8,7 +8,7 @@ import {
 } from 'lucide-react'
 import {
   siBootstrap, siCss, siDotnet, siHtml5, siJavascript,
-  siGooglemaps, siNodedotjs, siReact, siTypescript, type SimpleIcon
+  siGooglemaps, siNodedotjs, siReact, siTypescript, siVite, type SimpleIcon
 } from 'simple-icons'
 import { projects, type ProjectCategory } from './data'
 
@@ -28,6 +28,7 @@ const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; m
   JavaScript: { icon: siJavascript, mark: 'JS', color: '#F7DF1E' },
   TypeScript: { icon: siTypescript, mark: 'TS', color: '#3178C6' },
   React: { icon: siReact, mark: 'R', color: '#61DAFB' },
+  Vite: { icon: siVite, mark: 'V', color: '#646CFF' },
   'Node.js': { icon: siNodedotjs, mark: 'N', color: '#5FA04E' },
   '.NET': { icon: siDotnet, mark: '.NET', color: '#512BD4' },
   'Copilot Studio': { glyph: Sparkles, mark: 'CS', color: '#A78BFA' },
@@ -417,7 +418,9 @@ function ProjectDetail({ slug }: { slug: string }) {
         </div>
         <div className="detail-actions">
           {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>}
-          <button className="secondary-button" disabled><ExternalLink size={17} /> Demo non disponibile</button>
+          {project.demo
+            ? <a className="secondary-button" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={17} /> Apri demo</a>
+            : <button className="secondary-button" disabled><ExternalLink size={17} /> Demo non disponibile</button>}
         </div>
       </section>
     </div>
