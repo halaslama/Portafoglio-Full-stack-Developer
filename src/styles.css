@@ -174,10 +174,34 @@ button { font: inherit; }
 .tech-list span { padding: 5px 8px; border-radius: 6px; background: #F7F5F9; color: #625A6D; font-size: 11px; }
 .project-link { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; color: var(--purple); font-weight: 700; font-size: 13px; }
 
-.profile-card { padding: 34px 38px; border-left: 5px solid var(--purple); line-height: 1.75; position: relative; }
-.profile-card p { max-width: 900px; margin: 0 0 16px; }
+.profile-card.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #3B3148;
+  border-left: 4px solid #8B5CF6;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(116,62,207,.2), transparent 48%),
+    linear-gradient(140deg, #17141C, #100E14 76%);
+  box-shadow: 0 20px 55px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.035);
+  line-height: 1.7;
+}
+.profile-copy { position: relative; z-index: 1; max-width: 680px; }
+.profile-kicker { color: #BFAAF3; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+.profile-copy h2 { max-width: 620px; color: #F7F3FC; font-family: 'Manrope', sans-serif; font-size: clamp(30px, 3.5vw, 44px); letter-spacing: -1.8px; line-height: 1.15; margin: 16px 0 18px; }
+.profile-card p { max-width: 620px; color: #B5AEC0; margin: 0 0 14px; }
+.profile-focus { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 22px 0 0; padding: 0; }
+.profile-focus li { min-height: 58px; display: flex; align-items: center; padding: 10px 12px; border: 1px solid #3A3047; border-radius: 10px; background: rgba(36,29,47,.72); color: #E1D8EE; font-size: 12px; font-weight: 600; line-height: 1.35; }
+.profile-portrait { position: relative; isolation: isolate; justify-self: center; width: min(100%, 340px); aspect-ratio: 4 / 5; padding: 8px; border: 1px solid rgba(195,167,255,.5); border-radius: 28px; background: linear-gradient(145deg, #A983F0, #46345F 48%, #211B2C); box-shadow: 0 22px 50px rgba(0,0,0,.4), 0 0 32px rgba(124,58,237,.18); }
+.profile-portrait img { display: block; width: 100%; height: 100%; border-radius: 21px; object-fit: cover; object-position: center 32%; }
+.profile-portrait-label { position: absolute; z-index: 2; right: 20px; bottom: 20px; left: 20px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: rgba(16,14,20,.78); color: #FFFFFF; font-size: 14px; font-weight: 700; backdrop-filter: blur(12px); }
+.profile-portrait-label span { display: block; margin-top: 2px; color: #C4B5FD; font-size: 11px; font-weight: 500; }
 .detail-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
 .detail-pills span { display: flex; align-items: center; gap: 7px; background: var(--sage); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+.profile-card .detail-pills span { border: 1px solid #413650; background: #241D2E; color: #D8C8F6; }
 .skills-layout { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
 .skill-card { padding: 26px; min-height: 260px; border-top: 5px solid transparent; }
 .skill-card.lavender { border-top-color: #CFC1E3; }
@@ -350,7 +374,9 @@ button { font: inherit; }
   .project-grid, .education-grid, .language-grid, .contact-grid, .detail-grid { grid-template-columns: 1fr; }
   .section-heading h1 { letter-spacing: -2px; }
   .section-title-row { align-items: start; }
-  .profile-card { padding: 26px 22px; }
+  .profile-card.card { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px; }
+  .profile-portrait { grid-row: 1; width: min(100%, 240px); }
+  .profile-copy { grid-row: 2; }
   .timeline-item { grid-template-columns: 42px 1fr; }
   .timeline-marker { width: 42px; height: 42px; }
   .timeline-card { padding: 20px; }
@@ -369,6 +395,8 @@ button { font: inherit; }
   .hero-actions a { width: 100%; }
   .section-title-row a { display: none; }
   .project-card { min-height: 0; }
+  .profile-focus { grid-template-columns: 1fr; }
+  .profile-focus li { min-height: 0; }
   .timeline-item { grid-template-columns: 1fr; }
   .timeline-marker { border-radius: 8px; width: 44px; }
   .language-card > div:first-child { align-items: flex-start; flex-direction: column; gap: 4px; }

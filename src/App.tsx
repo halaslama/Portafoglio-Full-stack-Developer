@@ -13,6 +13,7 @@ import {
 import { projects, type ProjectCategory } from './data'
 
 const cvUrl = `${import.meta.env.BASE_URL}Hala_Slama_CV_Power_Platform_Developer_2026-11.pdf`
+const profilePhotoUrl = `${import.meta.env.BASE_URL}images/hala-slama.jpg`
 
 const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; mark: string; color: string }> = {
   'Power Automate': { glyph: Workflow, mark: 'PA', color: '#2693FF' },
@@ -219,12 +220,24 @@ function ProfiloSection() {
     <>
       <SectionHeading eyebrow="Chi sono" title="Profilo" intro="Power Platform & AI Developer orientata alla trasformazione digitale." />
       <article className="profile-card card">
-        <div className="profile-accent" />
-        <p>Power Platform & AI Developer specializzata nello sviluppo di soluzioni intelligenti e scalabili su Microsoft 365, con forte focus su automazione avanzata e integrazione AI.</p>
-        <p>Progetto sistemi end-to-end che combinano Copilot Agents, workflow automatizzati, applicazioni business e portali web per digitalizzare processi complessi e migliorare l’efficienza operativa.</p>
-        <div className="detail-pills">
-          <span><MapPin size={15} /> 06034, Foligno</span>
-          <span><CalendarDays size={15} /> Libera professionista con Partita IVA</span>
+        <div className="profile-copy">
+          <span className="profile-kicker">Full Stack Web · Power Platform · Copilot</span>
+          <h2>Creo soluzioni digitali che semplificano il lavoro.</h2>
+          <p>Mi occupo di sviluppo web e Microsoft Power Platform, con focus su automazione dei processi, gestione documentale e integrazione di agenti Copilot.</p>
+          <p>Seguo le esigenze dall’analisi alla realizzazione, combinando applicazioni business, workflow automatizzati e strumenti web per digitalizzare attività e informazioni.</p>
+          <ul className="profile-focus" aria-label="Aree di lavoro">
+            <li>Automazioni intelligenti</li>
+            <li>Applicazioni business</li>
+            <li>Esperienze web</li>
+          </ul>
+          <div className="detail-pills">
+            <span><MapPin size={15} /> 06034, Foligno</span>
+            <span><CalendarDays size={15} /> Libera professionista con Partita IVA</span>
+          </div>
+        </div>
+        <div className="profile-portrait">
+          <img src={profilePhotoUrl} alt="Ritratto di Hala Slama" />
+          <span className="profile-portrait-label">Hala Slama <span>Developer · AI & Automation</span></span>
         </div>
       </article>
     </>
