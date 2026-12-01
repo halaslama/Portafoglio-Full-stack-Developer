@@ -193,22 +193,16 @@ function HomeSection() {
           {featured.map(project => <ProjectCard key={project.slug} project={project} />)}
         </div>
       </section>
-      <section className="tech-banner" aria-label="Tecnologia, automazione e intelligenza artificiale">
-        <div className="tech-banner-copy">
-          <span>Dal processo all’esperienza digitale</span>
-          <h2>App intelligenti. Automazioni efficaci. Dati utili.</h2>
-          <a href="#progetti">Scopri cosa realizzo <ChevronRight size={16} /></a>
+      <section className="home-contact" aria-labelledby="home-contact-title">
+        <div className="home-contact-copy">
+          <span>Parliamo</span>
+          <h2 id="home-contact-title">Contatti</h2>
+          <p>Per progetti web, automazioni Microsoft 365, Copilot e consulenza digitale.</p>
+          <a href="#contatti">Tutti i contatti <ChevronRight size={16} /></a>
         </div>
-        <div className="tech-banner-visual" aria-hidden="true">
-          <div className="tech-node node-core"><span>AI</span></div>
-          <div className="tech-node node-one">API</div>
-          <div className="tech-node node-two">APP</div>
-          <div className="tech-node node-three">DATA</div>
-          <div className="tech-node node-four">FLOW</div>
-          <div className="tech-line line-one" />
-          <div className="tech-line line-two" />
-          <div className="tech-line line-three" />
-          <div className="tech-line line-four" />
+        <div className="home-contact-links">
+          <a className="card contact-link" href="mailto:slamahala@pec.it"><Mail size={20} /><div><span>Email PEC</span><strong>slamahala@pec.it</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="tel:+393479510461"><Phone size={20} /><div><span>Telefono</span><strong>+39 347 951 0461</strong></div><ChevronRight size={17} /></a>
         </div>
       </section>
     </div>
