@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import {
   AppWindow, ArrowLeft, BarChart3, BriefcaseBusiness, ChevronRight, CodeXml,
   Database, Download, ExternalLink, FileCode2, FileSpreadsheet, Files,
@@ -11,9 +11,18 @@ import {
   siGooglemaps, siNodedotjs, siReact, siTypescript, siVite, type SimpleIcon
 } from 'simple-icons'
 import { projects, type ProjectCategory } from './data'
+import { copy, getCvUrl, getLocalizedProjects, type Language } from './i18n'
 
-const cvUrl = `${import.meta.env.BASE_URL}Hala_Slama_CV_Power_Platform_Developer_2026-11.pdf`
 const profilePhotoUrl = `${import.meta.env.BASE_URL}images/hala-slama.jpg`
+
+const SiteContext = createContext<{ language: Language; projects: typeof projects }>({
+  language: 'it',
+  projects,
+})
+
+function useSite() {
+  return useContext(SiteContext)
+}
 
 const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; mark: string; color: string }> = {
   'Power Automate': { glyph: Workflow, mark: 'PA', color: '#2693FF' },
@@ -49,15 +58,15 @@ const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; m
 }
 
 const navItems = [
-  { id: 'home', label: 'Home', icon: Home },
-  { id: 'profilo', label: 'Profilo', icon: UserRound },
-  { id: 'competenze', label: 'Competenze', icon: MonitorCog },
-  { id: 'esperienza', label: 'Esperienza', icon: BriefcaseBusiness },
-  { id: 'progetti', label: 'Progetti', icon: LayoutGrid },
-  { id: 'formazione', label: 'Formazione e certificazioni', icon: GraduationCap },
-  { id: 'lingue', label: 'Lingue', icon: Languages },
-  { id: 'contatti', label: 'Contatti', icon: Mail },
-]
+  { id: 'home', key: 'home', icon: Home },
+  { id: 'profilo', key: 'profile', icon: UserRound },
+  { id: 'competenze', key: 'skills', icon: MonitorCog },
+  { id: 'esperienza', key: 'experience', icon: BriefcaseBusiness },
+  { id: 'progetti', key: 'projects', icon: LayoutGrid },
+  { id: 'formazione', key: 'education', icon: GraduationCap },
+  { id: 'lingue', key: 'languages', icon: Languages },
+  { id: 'contatti', key: 'contacts', icon: Mail },
+] as const
 
 function getHash() {
   const hash = window.location.hash.replace(/^#/, '')
@@ -67,6 +76,16 @@ function getHash() {
 function App() {
   const [route, setRoute] = useState(getHash())
   const [menuOpen, setMenuOpen] = useState(false)
+  const [language, setLanguage] = useState<Language>('it')
+  const localizedProjects = useMemo(() => getLocalizedProjects(language, projects), [language])
+  const text = copy[language]
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = text.common.pageTitle
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    if (description) description.content = text.common.metaDescription
+  }, [language, text.common.metaDescription, text.common.pageTitle])
 
   useEffect(() => {
     const onHash = () => {
@@ -82,60 +101,81 @@ function App() {
   const activeNav = detailSlug ? 'progetti' : navItems.find(item => item.id === route)?.id || 'home'
 
   return (
-    <div className="app-shell">
-      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
-        <div className="brand-row">
-          <a className="brand" href="#home" aria-label="Torna alla Home">hala<span>.</span></a>
-          <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label="Chiudi menu"><X size={20} /></button>
-        </div>
-        <nav className="side-nav" aria-label="Navigazione principale">
-          {navItems.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={`#${id}`} className={activeNav === id ? 'active' : ''}>
-              <Icon size={18} strokeWidth={1.8} />
-              <span>{label}</span>
+    <SiteContext.Provider value={{ language, projects: localizedProjects }}>
+      <div className="app-shell">
+        <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+          <div className="brand-row">
+            <a className="brand" href="#home" aria-label={text.common.homeLink}>
+              <img src={`${import.meta.env.BASE_URL}images/hala-logo.png`} alt="" />
             </a>
-          ))}
-        </nav>
-        <a className="download-button" href={cvUrl} download>
-          <Download size={17} /> Scarica CV
-        </a>
-      </aside>
-      {menuOpen && <button className="backdrop" onClick={() => setMenuOpen(false)} aria-label="Chiudi menu" />}
+            <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label={text.common.closeMenu}><X size={20} /></button>
+          </div>
+          <nav className="side-nav" aria-label={text.common.navigation}>
+            {navItems.map(({ id, key, icon: Icon }) => (
+              <a key={id} href={`#${id}`} className={activeNav === id ? 'active' : ''}>
+                <Icon size={18} strokeWidth={1.8} />
+                <span>{text.nav[key]}</span>
+              </a>
+            ))}
+          </nav>
+          <LanguageSelector language={language} onChange={setLanguage} />
+          <a className="download-button" href={getCvUrl(language)} download>
+            <Download size={17} /> {text.common.downloadCV}
+          </a>
+        </aside>
+        {menuOpen && <button className="backdrop" onClick={() => setMenuOpen(false)} aria-label={text.common.closeMenu} />}
 
-      <main className="main-area">
-        <header className="topbar">
-          <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Apri menu"><Menu size={22} /></button>
-          <span>PORTFOLIO</span>
-          <span className="topbar-dot" />
-          <span>2026</span>
-        </header>
+        <main className="main-area">
+          <header className="topbar">
+            <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label={text.common.openMenu}><Menu size={22} /></button>
+            <LanguageSelector className="topbar-language-switch" language={language} onChange={setLanguage} />
+          </header>
 
-        <div className="content">
-          {detailSlug ? (
-            <ProjectDetail slug={detailSlug} />
-          ) : (
-            <>
-              {route === 'home' && <HomeSection />}
-              {route === 'profilo' && <ProfiloSection />}
-              {route === 'competenze' && <CompetenzeSection />}
-              {route === 'esperienza' && <EsperienzaSection />}
-              {route === 'progetti' && <ProgettiSection />}
-              {route === 'formazione' && <FormazioneSection />}
-              {route === 'lingue' && <LingueSection />}
-              {route === 'contatti' && <ContattiSection />}
-            </>
-          )}
-        </div>
+          <div className="content">
+            {detailSlug ? (
+              <ProjectDetail slug={detailSlug} />
+            ) : (
+              <>
+                {route === 'home' && <HomeSection />}
+                {route === 'profilo' && <ProfiloSection />}
+                {route === 'competenze' && <CompetenzeSection />}
+                {route === 'esperienza' && <EsperienzaSection />}
+                {route === 'progetti' && <ProgettiSection />}
+                {route === 'formazione' && <FormazioneSection />}
+                {route === 'lingue' && <LingueSection />}
+                {route === 'contatti' && <ContattiSection />}
+              </>
+            )}
+          </div>
 
-        <footer className="footer">
-          <span>© 2026 Hala Slama</span>
-          <span>Full Stack Web & Power Platform Developer</span>
-        </footer>
-      </main>
-    </div>
+          <footer className="footer">
+            <span>© 2026 Hala Slama</span>
+            <span>{text.common.footerRole}</span>
+          </footer>
+        </main>
+      </div>
+    </SiteContext.Provider>
   )
 }
 
+function LanguageSelector({ language, onChange, className = '' }: { language: Language; onChange: (language: Language) => void; className?: string }) {
+  const text = copy[language]
+  return (
+    <div className={`language-switch ${className}`} role="group" aria-label={text.common.language}>
+      {(['it', 'en', 'fr'] as const).map(option => (
+        <button
+          key={option}
+          type="button"
+          className={language === option ? 'active' : ''}
+          aria-pressed={language === option}
+          onClick={() => onChange(option)}
+        >
+          {option.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  )
+}
 function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
   return (
     <header className="section-heading">
@@ -147,20 +187,22 @@ function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: str
 }
 
 function HomeSection() {
-  const featured = projects.filter(p =>
+  const { language, projects: projectList } = useSite()
+  const text = copy[language]
+  const featured = projectList.filter(p =>
     ['confronto-alert-epd', 'fiber-project-management', 'teamcar'].includes(p.slug)
   )
   return (
     <div className="home-section">
       <section className="hero">
         <div className="hero-copy">
-          <span className="availability"><span /> Disponibile per collaborazioni</span>
+          <span className="availability"><span /> {text.home.available}</span>
           <h1>Hala Slama</h1>
-          <h2>Full Stack Web Developer | Power Platform & Copilot</h2>
-          <p>Con 6 anni di esperienza nello sviluppo Full Stack e 2 anni su Microsoft Power Platform, realizzo applicazioni web e automazioni di processo. Integro la gestione documentale e agenti Copilot per trasformare esigenze operative in soluzioni digitali concrete.</p>
+          <h2>{text.home.role}</h2>
+          <p>{text.home.intro}</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#progetti">Esplora i progetti <ChevronRight size={17} /></a>
-            <a className="secondary-button" href={cvUrl} download><Download size={17} /> Scarica CV</a>
+            <a className="primary-button" href="#progetti">{text.home.exploreProjects} <ChevronRight size={17} /></a>
+            <a className="secondary-button" href={getCvUrl(language)} download><Download size={17} /> {text.common.downloadCV}</a>
           </div>
         </div>
         <div className="hero-mark" aria-hidden="true">
@@ -173,9 +215,9 @@ function HomeSection() {
               <div className="ai-core-grid" />
               <span>AI</span>
             </div>
-            <div className="data-card data-card-one"><strong>Agenti intelligenti</strong></div>
-            <div className="data-card data-card-two"><strong>Automazioni</strong></div>
-            <div className="data-card data-card-three"><strong>Analisi</strong></div>
+            <div className="data-card data-card-one"><strong>{text.home.aiCards[0]}</strong></div>
+            <div className="data-card data-card-two"><strong>{text.home.aiCards[1]}</strong></div>
+            <div className="data-card data-card-three"><strong>{text.home.aiCards[2]}</strong></div>
             <div className="data-card data-card-five"><strong>Apps</strong></div>
             <span className="signal-dot dot-one" />
             <span className="signal-dot dot-two" />
@@ -186,8 +228,8 @@ function HomeSection() {
       </section>
       <section>
         <div className="section-title-row">
-          <div><span>In evidenza</span><h2>Progetti selezionati</h2></div>
-          <a href="#progetti">Tutti i progetti <ChevronRight size={16} /></a>
+          <div><span>{text.home.featuredEyebrow}</span><h2>{text.home.featuredTitle}</h2></div>
+          <a href="#progetti">{text.home.allProjects} <ChevronRight size={16} /></a>
         </div>
         <div className="project-grid">
           {featured.map(project => <ProjectCard key={project.slug} project={project} />)}
@@ -195,14 +237,14 @@ function HomeSection() {
       </section>
       <section className="home-contact" aria-labelledby="home-contact-title">
         <div className="home-contact-copy">
-          <span>Parliamo</span>
-          <h2 id="home-contact-title">Contatti</h2>
-          <p>Per progetti web, automazioni Microsoft 365, Copilot e consulenza digitale.</p>
-          <a href="#contatti">Tutti i contatti <ChevronRight size={16} /></a>
+          <span>{text.home.contactEyebrow}</span>
+          <h2 id="home-contact-title">{text.home.contactTitle}</h2>
+          <p>{text.home.contactIntro}</p>
+          <a href="#contatti">{text.home.allContacts} <ChevronRight size={16} /></a>
         </div>
         <div className="home-contact-links">
-          <a className="card contact-link" href="mailto:slamahala@pec.it"><Mail size={20} /><div><span>Email PEC</span><strong>slamahala@pec.it</strong></div><ChevronRight size={17} /></a>
-          <a className="card contact-link" href="tel:+393479510461"><Phone size={20} /><div><span>Telefono</span><strong>+39 347 951 0461</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="mailto:slamahala@pec.it"><Mail size={20} /><div><span>{text.home.emailLabel}</span><strong>slamahala@pec.it</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="tel:+393479510461"><Phone size={20} /><div><span>{text.home.phoneLabel}</span><strong>+39 347 951 0461</strong></div><ChevronRight size={17} /></a>
         </div>
       </section>
     </div>
@@ -210,28 +252,28 @@ function HomeSection() {
 }
 
 function ProfiloSection() {
+  const { language } = useSite()
+  const text = copy[language].profile
   return (
     <>
-      <SectionHeading eyebrow="Chi sono" title="Profilo" intro="Power Platform & AI Developer orientata alla trasformazione digitale." />
+      <SectionHeading eyebrow={text.eyebrow} title={copy[language].nav.profile} intro={text.intro} />
       <article className="profile-card card">
         <div className="profile-copy">
-          <span className="profile-kicker">Full Stack Web · Power Platform · Copilot</span>
-          <h2>Creo soluzioni digitali che semplificano il lavoro.</h2>
-          <p>Mi occupo di sviluppo web e Microsoft Power Platform, con focus su automazione dei processi, gestione documentale e integrazione di agenti Copilot.</p>
-          <p>Seguo le esigenze dall’analisi alla realizzazione, combinando applicazioni business, workflow automatizzati e strumenti web per digitalizzare attività e informazioni.</p>
-          <ul className="profile-focus" aria-label="Aree di lavoro">
-            <li>Automazioni intelligenti</li>
-            <li>Applicazioni business</li>
-            <li>Esperienze web</li>
+          <span className="profile-kicker">{text.kicker}</span>
+          <h2>{text.headline}</h2>
+          <p>{text.paragraphs[0]}</p>
+          <p>{text.paragraphs[1]}</p>
+          <ul className="profile-focus" aria-label={text.focusLabel}>
+            {text.focus.map(area => <li key={area}>{area}</li>)}
           </ul>
           <div className="detail-pills">
             <span><MapPin size={15} /> 06034, Foligno</span>
-            <span><CalendarDays size={15} /> Libera professionista con Partita IVA</span>
+            <span><CalendarDays size={15} /> {text.businessStatus}</span>
           </div>
         </div>
         <div className="profile-portrait">
-          <img src={profilePhotoUrl} alt="Ritratto di Hala Slama" />
-          <span className="profile-portrait-label">Hala Slama <span>Developer · AI & Automation</span></span>
+          <img src={profilePhotoUrl} alt={text.portraitAlt} />
+          <span className="profile-portrait-label">Hala Slama <span>{text.portraitRole}</span></span>
         </div>
       </article>
     </>
@@ -239,16 +281,17 @@ function ProfiloSection() {
 }
 
 function CompetenzeSection() {
+  const { language } = useSite()
+  const text = copy[language]
   const web = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'C#', '.NET', 'React', 'Node.js', 'Bootstrap', 'SQL']
   const microsoft = ['Power Apps', 'Power Automate Cloud', 'Power Automate Desktop', 'Power Pages', 'Power BI', 'Copilot Studio', 'AI Builder', 'SharePoint', 'Dynamics 365']
-  const methods = ['OCR & Document AI', 'Raccolta requisiti', 'Analisi e ottimizzazione processi', 'Consulenza digitale', 'Gestione clienti', 'Supporto post-lancio']
   return (
     <>
-      <SectionHeading eyebrow="Le mie competenze" title="Competenze" intro="Tecnologie e metodi per creare prodotti utili e processi più efficienti." />
+      <SectionHeading eyebrow={text.skills.eyebrow} title={text.skills.title} intro={text.skills.intro} />
       <div className="skills-layout">
-        <SkillCard title="Web development" items={web} tone="lavender" />
-        <SkillCard title="Microsoft & AI" items={microsoft} tone="green" />
-        <SkillCard title="Business & delivery" items={methods} tone="pink" />
+        <SkillCard title={text.skills.webTitle} items={web} tone="lavender" />
+        <SkillCard title={text.skills.microsoftTitle} items={microsoft} tone="green" />
+        <SkillCard title={text.skills.businessTitle} items={text.skills.methods} tone="pink" />
       </div>
     </>
   )
@@ -264,18 +307,13 @@ function SkillCard({ title, items, tone }: { title: string; items: string[]; ton
 }
 
 function EsperienzaSection() {
-  const experiences = [
-    { date: 'Febbraio 2026 – in corso', role: 'Web Developer & Power Platform Developer', company: 'Freelance / Partita IVA', text: 'Sviluppo di soluzioni digitali personalizzate, automazione dei processi e integrazione AI per aziende.' },
-    { date: 'Giugno 2025 – Aprile 2026', role: 'Software Developer', company: 'Consulting AX & BI, Btree — Tirocinio extracurricolare', text: 'Power Apps, Power Automate, Power Pages e Power BI con tecnologie AI. Sviluppo di agenti Copilot, analisi documentale OCR e workflow integrati con Dynamics 365, SharePoint ed Excel.' },
-    { date: '2020 – 2025', role: 'Sviluppatrice Freelance', company: 'Web design e sviluppo', text: 'Siti responsive con HTML, CSS, Bootstrap e JavaScript. API REST, interfacce dinamiche, automazioni digitali, supporto tecnico e siti multilingue.' },
-    { date: 'Dicembre 2016 – Febbraio 2019', role: 'Assistente Amministrativo', company: 'BLS — Consolato Spagnolo, Tétouan', text: 'Gestione richieste di visto, coordinamento documentale con il Consolato, assistenza clienti e Outlook.' },
-    { date: 'Novembre 2011 – Novembre 2016', role: 'Agente Amministrativo', company: 'VFS Global — Consolato Spagnolo, Tétouan', text: 'Domande Schengen, sistema Acceda, gestione appuntamenti e ottimizzazione dei flussi operativi.' },
-  ]
+  const { language } = useSite()
+  const text = copy[language].experience
   return (
     <>
-      <SectionHeading eyebrow="Percorso professionale" title="Esperienza" intro="Dal supporto operativo allo sviluppo di soluzioni web e Microsoft." />
+      <SectionHeading eyebrow={text.eyebrow} title={text.title} intro={text.intro} />
       <div className="timeline">
-        {experiences.map((item, index) => (
+        {text.items.map((item, index) => (
           <article className="timeline-item" key={item.role + item.date}>
             <div className="timeline-marker">{String(index + 1).padStart(2, '0')}</div>
             <div className="card timeline-card">
@@ -292,20 +330,27 @@ function EsperienzaSection() {
 }
 
 function ProgettiSection() {
+  const { language, projects: projectList } = useSite()
+  const text = copy[language]
   const [filter, setFilter] = useState<'Tutti' | ProjectCategory>('Tutti')
   const featuredOrder = ['confronto-alert-epd', 'fiber-project-management', 'teamcar']
-  const filtered = (filter === 'Tutti' ? [...projects] : projects.filter(project => project.category === filter))
+  const filtered = (filter === 'Tutti' ? [...projectList] : projectList.filter(project => project.category === filter))
     .sort((a, b) => {
       const aOrder = featuredOrder.indexOf(a.slug)
       const bOrder = featuredOrder.indexOf(b.slug)
       return (aOrder < 0 ? featuredOrder.length : aOrder) - (bOrder < 0 ? featuredOrder.length : bOrder)
     })
+  const filters: { value: 'Tutti' | ProjectCategory; label: string }[] = [
+    { value: 'Tutti', label: text.projects.filters.all },
+    { value: 'Power Platform', label: text.projects.filters.power },
+    { value: 'Siti e applicazioni web', label: text.projects.filters.web },
+  ]
   return (
     <>
-      <SectionHeading eyebrow="Portfolio" title="Progetti" intro="Soluzioni Power Platform, applicazioni web e automazioni documentate." />
-      <div className="filters" aria-label="Filtra progetti">
-        {(['Tutti', 'Power Platform', 'Siti e applicazioni web'] as const).map(option => (
-          <button key={option} className={filter === option ? 'active' : ''} onClick={() => setFilter(option)}>{option}</button>
+      <SectionHeading eyebrow={text.projects.eyebrow} title={text.projects.title} intro={text.projects.intro} />
+      <div className="filters" aria-label={text.projects.filterLabel}>
+        {filters.map(option => (
+          <button key={option.value} className={filter === option.value ? 'active' : ''} onClick={() => setFilter(option.value)}>{option.label}</button>
         ))}
       </div>
       <div className="project-grid">
@@ -316,27 +361,37 @@ function ProgettiSection() {
 }
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
+  const { language } = useSite()
+  const text = copy[language]
   return (
     <article className="card project-card">
       <div className="project-card-top">
         <ProjectCategoryTag category={project.category} />
-        <span className="status">{project.status}</span>
+        <span className="status">{statusLabel(project.status, language)}</span>
       </div>
       <h2>{project.title}</h2>
       <p>{project.description}</p>
       <TechList technologies={project.technologies} />
-      <a className="project-link" href={`#progetti/${project.slug}`}>Vedi progetto <ChevronRight size={16} /></a>
+      <a className="project-link" href={`#progetti/${project.slug}`}>{text.projects.view} <ChevronRight size={16} /></a>
     </article>
   )
 }
 
 function ProjectCategoryTag({ category }: { category: ProjectCategory }) {
+  const { language } = useSite()
   return (
     <span className={category === 'Power Platform' ? 'tag lavender-tag' : 'tag pink-tag'}>
       {category === 'Power Platform' ? <MicrosoftMark /> : <CodeXml size={15} />}
-      {category}
+      {category === 'Power Platform' ? copy[language].categories.power : copy[language].categories.web}
     </span>
   )
+}
+
+function statusLabel(status: typeof projects[number]['status'], language: Language) {
+  const labels = copy[language].statuses
+  if (status === 'Demo') return labels.demo
+  if (status === 'Progetto professionale') return labels.professional
+  return labels.personal
 }
 
 function MicrosoftMark() {
@@ -386,48 +441,50 @@ function TechList({ technologies }: { technologies: string[] }) {
 }
 
 function ProjectDetail({ slug }: { slug: string }) {
-  const project = projects.find(item => item.slug === slug)
+  const { language, projects: projectList } = useSite()
+  const text = copy[language].projects
+  const project = projectList.find(item => item.slug === slug)
   if (!project) {
     return (
       <div className="card not-found">
-        <h1>Progetto non trovato</h1>
-        <a className="primary-button" href="#progetti"><ArrowLeft size={17} /> Torna ai progetti</a>
+        <h1>{text.notFound}</h1>
+        <a className="primary-button" href="#progetti"><ArrowLeft size={17} /> {text.back}</a>
       </div>
     )
   }
   return (
     <div className="project-detail">
-      <a className="back-link" href="#progetti"><ArrowLeft size={16} /> Tutti i progetti</a>
+      <a className="back-link" href="#progetti"><ArrowLeft size={16} /> {text.back}</a>
       <header className="detail-heading">
         <div>
           <ProjectCategoryTag category={project.category} />
           <h1>{project.title}</h1>
           <p>{project.description}</p>
         </div>
-        <span className="status-large">{project.status}</span>
+        <span className="status-large">{statusLabel(project.status, language)}</span>
       </header>
       {project.image && (
         <figure className="project-visual card">
           <img src={`${import.meta.env.BASE_URL}${project.image.src}`} alt={project.image.alt} />
-          <figcaption>Schema del progetto</figcaption>
+          <figcaption>{text.imageCaption}</figcaption>
         </figure>
       )}
       <div className="detail-grid">
-        <DetailBlock title="Esigenza" text={project.need} />
-        <DetailBlock title="Il mio contributo" text={project.contribution} />
-        <DetailBlock title="Funzionamento" text={project.operation} />
-        <DetailBlock title="Risultato" text={project.result} />
+        <DetailBlock title={text.need} text={project.need} />
+        <DetailBlock title={text.contribution} text={project.contribution} />
+        <DetailBlock title={text.operation} text={project.operation} />
+        <DetailBlock title={text.result} text={project.result} />
       </div>
       <section className="detail-footer-card card">
         <div>
-          <span>Tecnologie utilizzate</span>
+          <span>{text.technologies}</span>
           <TechList technologies={project.technologies} />
         </div>
         <div className="detail-actions">
           {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>}
           {project.demo
-            ? <a className="secondary-button" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={17} /> Apri demo</a>
-            : <button className="secondary-button" disabled><ExternalLink size={17} /> Demo non disponibile</button>}
+            ? <a className="secondary-button" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={17} /> {text.openDemo}</a>
+            : <button className="secondary-button" disabled><ExternalLink size={17} /> {text.unavailableDemo}</button>}
         </div>
       </section>
     </div>
@@ -439,19 +496,20 @@ function DetailBlock({ title, text }: { title: string; text: string }) {
 }
 
 function FormazioneSection() {
-  const education = [
-    { date: 'Marzo 2025 – Maggio 2025', title: 'Diploma di Qualifica Developer Full Stack', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Object-Oriented, C#, .NET, database, cybersecurity, IoT e principi di AI.' },
-    { date: 'Gennaio 2024 – Aprile 2024', title: 'Certificato di Frequenza Web Designer (FAD)', place: 'Ced Service — Marche', text: 'Siti web, HTML, CSS, basi di JavaScript e software di design.' },
-    { date: '2026', title: 'Certificato di Inglese B2', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Certificazione di competenza linguistica livello B2.' },
-    { date: '2021', title: 'Certificato di Perfezionamento della Lingua Italiana — B1/B2', place: 'Università per Stranieri di Perugia', text: 'Perfezionamento della lingua italiana.' },
-    { date: '2008 – 2010', title: 'Diploma di Tecnico Specializzato in Reti Informatiche', place: 'OFPPT — Istituto Specializzato di Tecnologia Applicata, Tétouan', text: 'Percorso tecnico in reti informatiche.' },
-    { date: '2007 – 2008', title: 'Diploma di Maturità Scientifica', place: 'Liceo Charif Idrissi — Tétouan', text: 'Diploma di scuola secondaria scientifica.' },
+  const { language } = useSite()
+  const text = copy[language].education
+  const certificates = [
+    { title: 'Agentic AI Qualified', issuer: 'Cloud Champion', date: language === 'it' ? '7 agosto 2025' : language === 'en' ? 'August 7, 2025' : '7 août 2025', file: 'cloud-champion-agentic-ai.pdf' },
+    { title: 'FullStack Web Development: Node | Express | MongoDB', issuer: 'Udemy', date: language === 'it' ? '9 ottobre 2025 · 6,5 ore' : language === 'en' ? 'October 9, 2025 · 6.5 hours' : '9 octobre 2025 · 6,5 heures', file: 'node-express-mongodb.pdf' },
+    { title: language === 'it' ? 'One Million Prompters — Certificato di completamento' : language === 'en' ? 'One Million Prompters — Completion Certificate' : 'One Million Prompters — Certificat de réussite', issuer: language === 'it' ? 'Versione inglese' : language === 'en' ? 'English version' : 'Version anglaise', date: language === 'it' ? '13 giugno 2025' : language === 'en' ? 'June 13, 2025' : '13 juin 2025', file: 'one-million-prompters-en.pdf' },
+    { title: 'One Million Prompters — شهادة إتمام', issuer: language === 'it' ? 'Versione araba' : language === 'en' ? 'Arabic version' : 'Version arabe', date: language === 'it' ? 'Certificato in arabo' : language === 'en' ? 'Certificate in Arabic' : 'Certificat en arabe', file: 'one-million-prompters-ar.pdf' },
+    { title: 'JavaScript Essentials', issuer: 'Udemy', date: language === 'it' ? '13 giugno 2025 · 6,5 ore' : language === 'en' ? 'June 13, 2025 · 6.5 hours' : '13 juin 2025 · 6,5 heures', file: 'javascript-essentials.pdf' },
   ]
   return (
     <>
-      <SectionHeading eyebrow="Apprendimento continuo" title="Formazione e certificazioni" intro="Percorsi tecnici, formazione digitale e competenze linguistiche certificate." />
+      <SectionHeading eyebrow={text.eyebrow} title={text.title} intro={text.intro} />
       <div className="education-grid">
-        {education.map(item => (
+        {text.items.map(item => (
           <article className="card education-card" key={item.title}>
             <span className="date">{item.date}</span>
             <h2>{item.title}</h2>
@@ -460,26 +518,39 @@ function FormazioneSection() {
           </article>
         ))}
       </div>
+      <div className="certificates-heading">
+        <div className="eyebrow">{text.certificatesEyebrow}</div>
+        <h2>{text.certificatesTitle}</h2>
+      </div>
+      <div className="certificate-grid">
+        {certificates.map(certificate => (
+          <article className="card certificate-card" key={certificate.file}>
+            <div>
+              <span className="date">{certificate.date}</span>
+              <h3>{certificate.title}</h3>
+              <p>{certificate.issuer}</p>
+            </div>
+            <a className="certificate-download" href={`${import.meta.env.BASE_URL}certificates/${certificate.file}`} download>
+              <Download size={16} /> {text.certificateDownload}
+            </a>
+          </article>
+        ))}
+      </div>
     </>
   )
 }
 
 function LingueSection() {
-  const languages = [
-    { name: 'Arabo', level: 'Lingua madre', score: 100 },
-    { name: 'Italiano', level: 'C1 — Avanzato', score: 82 },
-    { name: 'Francese', level: 'C1 — Avanzato', score: 82 },
-    { name: 'Spagnolo', level: 'C1 — Avanzato', score: 82 },
-    { name: 'Inglese', level: 'B2 — Intermedio', score: 68 },
-  ]
+  const { language } = useSite()
+  const text = copy[language].languages
   return (
     <>
-      <SectionHeading eyebrow="Lingue" title="Comunicazione" intro="Competenze multilingue per lavorare con persone e aziende in contesti diversi." />
+      <SectionHeading eyebrow={text.eyebrow} title={text.title} intro={text.intro} />
       <div className="language-grid">
-        {languages.map(language => (
-          <article className="card language-card" key={language.name}>
-            <div><h2>{language.name}</h2><span>{language.level}</span></div>
-            <div className="language-bar"><span style={{ width: `${language.score}%` }} /></div>
+        {text.items.map(item => (
+          <article className="card language-card" key={item.name}>
+            <div><h2>{item.name}</h2><span>{item.level}</span></div>
+            <div className="language-bar"><span style={{ width: `${item.score}%` }} /></div>
           </article>
         ))}
       </div>
@@ -488,14 +559,16 @@ function LingueSection() {
 }
 
 function ContattiSection() {
+  const { language } = useSite()
+  const text = copy[language].contacts
   return (
     <>
-      <SectionHeading eyebrow="Parliamo" title="Contatti" intro="Per progetti web, automazioni Microsoft 365, Copilot e consulenza digitale." />
+      <SectionHeading eyebrow={text.eyebrow} title={text.title} intro={text.intro} />
       <div className="contact-grid">
         <article className="card contact-main">
-          <span className="availability"><span /> Disponibile per collaborazioni</span>
-          <h2>Hai un processo da automatizzare o un’applicazione da realizzare?</h2>
-          <p>Posso contribuire dalla raccolta dei requisiti allo sviluppo, test e supporto post-lancio.</p>
+          <span className="availability"><span /> {text.available}</span>
+          <h2>{text.headline}</h2>
+          <p>{text.paragraph}</p>
           <div className="contact-actions">
             <a className="primary-button" href="mailto:slamahala@pec.it"><Mail size={17} /> slamahala@pec.it</a>
             <a className="secondary-button" href="tel:+393479510461"><Phone size={17} /> +39 347 951 0461</a>
@@ -504,8 +577,8 @@ function ContattiSection() {
         </article>
         <div className="contact-links">
           <a className="card contact-link" href="https://github.com/halaslama" target="_blank" rel="noreferrer"><Github size={20} /><div><span>GitHub</span><strong>github.com/halaslama</strong></div><ChevronRight size={17} /></a>
-          <a className="card contact-link" href="https://www.linkedin.com/in/hala-slama-b87505133" target="_blank" rel="noreferrer"><Linkedin size={20} /><div><span>LinkedIn</span><strong>Profilo professionale</strong></div><ChevronRight size={17} /></a>
-          <a className="card contact-link" href={cvUrl} download><Download size={20} /><div><span>Curriculum</span><strong>Scarica il PDF</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="https://www.linkedin.com/in/hala-slama-b87505133" target="_blank" rel="noreferrer"><Linkedin size={20} /><div><span>{text.linkedinLabel}</span><strong>{text.professionalProfile}</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href={getCvUrl(language)} download><Download size={20} /><div><span>{text.curriculum}</span><strong>{text.downloadPdf}</strong></div><ChevronRight size={17} /></a>
         </div>
       </div>
     </>
