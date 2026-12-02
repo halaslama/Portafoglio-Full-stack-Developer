@@ -17,6 +17,7 @@ type LocaleCopy = {
     closeMenu: string
     language: string
     footerRole: string
+    scrollTop: string
   }
   nav: Record<'home' | 'profile' | 'skills' | 'experience' | 'projects' | 'education' | 'languages' | 'contacts', string>
   home: {
@@ -44,6 +45,9 @@ type LocaleCopy = {
     focusLabel: string
     focus: [string, string, string]
     businessStatus: string
+    location: string
+    mapLinkLabel: string
+    viesStatus: string
     portraitAlt: string
     portraitRole: string
   }
@@ -125,6 +129,7 @@ export const copy: Record<Language, LocaleCopy> = {
       closeMenu: 'Chiudi menu',
       language: 'Seleziona la lingua',
       footerRole: 'Full Stack Web & Power Platform Developer',
+      scrollTop: 'Torna all’inizio della pagina',
     },
     nav: {
       home: 'Home',
@@ -164,6 +169,9 @@ export const copy: Record<Language, LocaleCopy> = {
       focusLabel: 'Aree di lavoro',
       focus: ['Automazioni intelligenti', 'Applicazioni business', 'Esperienze web'],
       businessStatus: 'Libera professionista con Partita IVA',
+      location: '06034, Foligno (PG), Italia',
+      mapLinkLabel: 'Apri la posizione su Google Maps',
+      viesStatus: 'Partita IVA iscritta al VIES · operazioni intracomunitarie UE',
       portraitAlt: 'Ritratto di Hala Slama',
       portraitRole: 'Developer · AI & Automation',
     },
@@ -262,6 +270,7 @@ export const copy: Record<Language, LocaleCopy> = {
       closeMenu: 'Close menu',
       language: 'Select language',
       footerRole: 'Full Stack Web & Power Platform Developer',
+      scrollTop: 'Back to top',
     },
     nav: {
       home: 'Home',
@@ -301,6 +310,9 @@ export const copy: Record<Language, LocaleCopy> = {
       focusLabel: 'Areas of focus',
       focus: ['Intelligent automation', 'Business applications', 'Web experiences'],
       businessStatus: 'Independent professional',
+      location: '06034 Foligno (PG), Italy',
+      mapLinkLabel: 'Open location in Google Maps',
+      viesStatus: 'VAT number registered with VIES · intra-EU transactions',
       portraitAlt: 'Portrait of Hala Slama',
       portraitRole: 'Developer · AI & Automation',
     },
@@ -399,6 +411,7 @@ export const copy: Record<Language, LocaleCopy> = {
       closeMenu: 'Fermer le menu',
       language: 'Choisir la langue',
       footerRole: 'Développeuse Web Full Stack & Power Platform',
+      scrollTop: 'Retour en haut de page',
     },
     nav: {
       home: 'Accueil',
@@ -438,6 +451,9 @@ export const copy: Record<Language, LocaleCopy> = {
       focusLabel: 'Domaines d’intervention',
       focus: ['Automatisations intelligentes', 'Applications métier', 'Expériences web'],
       businessStatus: 'Professionnelle indépendante',
+      location: '06034 Foligno (PG), Italie',
+      mapLinkLabel: 'Ouvrir l’emplacement dans Google Maps',
+      viesStatus: 'N° de TVA inscrit au VIES · opérations intracommunautaires dans l’UE',
       portraitAlt: 'Portrait de Hala Slama',
       portraitRole: 'Développement · IA & automatisation',
     },

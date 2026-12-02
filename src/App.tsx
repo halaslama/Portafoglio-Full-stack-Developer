@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import {
-  AppWindow, ArrowLeft, BarChart3, BriefcaseBusiness, ChevronRight, CodeXml,
+  AppWindow, ArrowLeft, ArrowUp, BarChart3, BriefcaseBusiness, ChevronRight, CodeXml,
   Database, Download, ExternalLink, FileCode2, FileSpreadsheet, Files,
-  GraduationCap, Home, Languages, LayoutGrid, Mail, Menu, MonitorCog, ScanText,
+  GraduationCap, Globe2, Home, Languages, LayoutGrid, Mail, Menu, MonitorCog, ScanText,
   Share2, Sparkles, UserRound, UsersRound, Workflow, X, CalendarDays, MapPin,
   Github, Linkedin, Phone, type LucideIcon
 } from 'lucide-react'
@@ -73,10 +73,16 @@ function getHash() {
   return hash || 'home'
 }
 
+function scrollPageToTop() {
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  window.scrollTo({ top: 0, behavior })
+}
+
 function App() {
   const [route, setRoute] = useState(getHash())
   const [menuOpen, setMenuOpen] = useState(false)
   const [language, setLanguage] = useState<Language>('it')
+  const [showScrollTop, setShowScrollTop] = useState(false)
   const localizedProjects = useMemo(() => getLocalizedProjects(language, projects), [language])
   const text = copy[language]
 
@@ -95,6 +101,13 @@ function App() {
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 320)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const detailSlug = route.startsWith('progetti/') ? route.slice('progetti/'.length) : null
@@ -152,6 +165,16 @@ function App() {
             <span>© 2026 Hala Slama</span>
             <span>{text.common.footerRole}</span>
           </footer>
+          {showScrollTop && (
+            <button
+              className="scroll-to-top"
+              type="button"
+              aria-label={text.common.scrollTop}
+              onClick={scrollPageToTop}
+            >
+              <ArrowUp size={20} />
+            </button>
+          )}
         </main>
       </div>
     </SiteContext.Provider>
@@ -267,8 +290,16 @@ function ProfiloSection() {
             {text.focus.map(area => <li key={area}>{area}</li>)}
           </ul>
           <div className="detail-pills">
-            <span><MapPin size={15} /> 06034, Foligno</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=06034%20Foligno%20%28PG%29%2C%20Italia"
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${text.location}. ${text.mapLinkLabel}`}
+            >
+              <MapPin size={15} /> {text.location} <ExternalLink size={13} />
+            </a>
             <span><CalendarDays size={15} /> {text.businessStatus}</span>
+            <span><Globe2 size={15} /> {text.viesStatus}</span>
           </div>
         </div>
         <div className="profile-portrait">

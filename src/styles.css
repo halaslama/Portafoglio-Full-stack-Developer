@@ -226,7 +226,24 @@ button { font: inherit; }
 .profile-portrait-label span { display: block; margin-top: 2px; color: #C4B5FD; font-size: 11px; font-weight: 500; }
 .detail-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
 .detail-pills span { display: flex; align-items: center; gap: 7px; background: var(--sage); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+.detail-pills > a {
+  display: flex; align-items: center; gap: 7px; padding: 8px 12px;
+  border-radius: 8px; background: var(--sage); font-size: 13px;
+}
 .profile-card .detail-pills span { border: 1px solid #413650; background: #241D2E; color: #D8C8F6; }
+.profile-card .detail-pills > a { border: 1px solid #413650; background: #241D2E; color: #D8C8F6; }
+.profile-card .detail-pills > a:hover { border-color: #A78BFA; background: #30253C; }
+.profile-card .detail-pills > a,
+.profile-card .detail-pills > span { line-height: 1.4; }
+.scroll-to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 12;
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border: 1px solid rgba(195,167,255,.55); border-radius: 14px;
+  background: #7C3AED; color: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(124,58,237,.35);
+  cursor: pointer; transition: transform .2s ease, background .2s ease;
+}
+.scroll-to-top:hover { transform: translateY(-3px); background: #8B5CF6; }
 .skills-layout { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
 .skill-card { padding: 26px; min-height: 260px; border-top: 5px solid transparent; }
 .skill-card.lavender { border-top-color: #CFC1E3; }
@@ -370,6 +387,7 @@ button { font: inherit; }
   .main-area { margin-left: 0; }
   .topbar { display: flex; height: 58px; padding: 0 20px; }
   .menu-button { display: grid; place-items: center; }
+  .scroll-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
   .sidebar .language-switch { display: none; }
   .topbar-language-switch { display: flex; margin: 0; padding: 0; }
   .topbar-language-switch button { min-width: 38px; min-height: 34px; flex: none; }
@@ -583,6 +601,7 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .ai-orbit, .ai-core, .data-card { animation: none !important; }
+  .scroll-to-top { transition: none; }
 }
 
 .certificates-heading { margin: 38px 0 16px; }
