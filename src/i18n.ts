@@ -99,7 +99,7 @@ type LocaleCopy = {
     eyebrow: string
     title: string
     intro: string
-    items: { name: string; level: string; score: number }[]
+    items: { name: string; level: string }[]
   }
   contacts: {
     eyebrow: string
@@ -121,8 +121,8 @@ export const copy: Record<Language, LocaleCopy> = {
   it: {
     common: {
       downloadCV: 'Scarica CV',
-      pageTitle: 'Hala Slama | Sviluppatrice Web Full Stack & Power Platform',
-      metaDescription: 'Portfolio professionale di Hala Slama, sviluppatrice Web Full Stack e Power Platform.',
+      pageTitle: 'Hala Slama | Power Platform & AI · Full Stack Web Developer',
+      metaDescription: 'Portfolio di Hala Slama: Power Platform, automazione e AI, sviluppo web full stack.',
       homeLink: 'Torna alla Home',
       navigation: 'Navigazione principale',
       openMenu: 'Apri menu',
@@ -144,7 +144,7 @@ export const copy: Record<Language, LocaleCopy> = {
     home: {
       available: 'Disponibile per collaborazioni',
       role: 'Full Stack Web Developer | Power Platform & Copilot',
-      intro: 'Con 6 anni di esperienza nello sviluppo Full Stack e 2 anni su Microsoft Power Platform, realizzo applicazioni web e automazioni di processo. Integro la gestione documentale e agenti Copilot per trasformare esigenze operative in soluzioni digitali concrete.',
+      intro: 'Progetto soluzioni digitali intelligenti su Microsoft 365, integrando Power Platform, Copilot e sviluppo web per semplificare processi complessi.',
       exploreProjects: 'Esplora i progetti',
       featuredEyebrow: 'In evidenza',
       featuredTitle: 'Progetti selezionati',
@@ -159,12 +159,12 @@ export const copy: Record<Language, LocaleCopy> = {
     },
     profile: {
       eyebrow: 'Chi sono',
-      intro: 'Power Platform & AI Developer orientata alla trasformazione digitale.',
+      intro: 'Power Platform & AI Developer · Automation & AI · Full Stack Web Developer.',
       kicker: 'Full Stack Web · Power Platform · Copilot',
       headline: 'Creo soluzioni digitali che semplificano il lavoro.',
       paragraphs: [
-        'Mi occupo di sviluppo web e Microsoft Power Platform, con focus su automazione dei processi, gestione documentale e integrazione di agenti Copilot.',
-        'Seguo le esigenze dall’analisi alla realizzazione, combinando applicazioni business, workflow automatizzati e strumenti web per digitalizzare attività e informazioni.',
+        'Progetto soluzioni intelligenti e scalabili su Microsoft 365, combinando automazione, intelligenza artificiale e sviluppo web. Realizzo sistemi end-to-end con agenti Copilot, flussi Power Automate, app Power Apps e portali Power Pages, oltre a siti e applicazioni web con JavaScript, React e Bootstrap.',
+        'Integro Dynamics 365, SharePoint ed Excel e sviluppo soluzioni di analisi documentale con OCR e modelli AI. Punto a trasformare attività manuali in processi affidabili, riducendo errori e tempi di gestione e migliorando efficienza ed esperienza del cliente.',
       ],
       focusLabel: 'Aree di lavoro',
       focus: ['Automazioni intelligenti', 'Applicazioni business', 'Esperienze web'],
@@ -180,7 +180,7 @@ export const copy: Record<Language, LocaleCopy> = {
       title: 'Competenze',
       intro: 'Tecnologie e metodi per creare prodotti utili e processi più efficienti.',
       webTitle: 'Sviluppo web',
-      microsoftTitle: 'Microsoft & AI',
+      microsoftTitle: 'Power Platform, AI & integrazioni',
       businessTitle: 'Business & delivery',
       methods: ['OCR & Document AI', 'Raccolta requisiti', 'Analisi e ottimizzazione processi', 'Consulenza digitale', 'Gestione clienti', 'Supporto post-lancio'],
     },
@@ -190,10 +190,11 @@ export const copy: Record<Language, LocaleCopy> = {
       intro: 'Dal supporto operativo allo sviluppo di soluzioni web e Microsoft.',
       items: [
         { date: 'Febbraio 2026 – in corso', role: 'Web Developer & Power Platform Developer', company: 'Freelance / Partita IVA', text: 'Sviluppo di soluzioni digitali personalizzate, automazione dei processi e integrazione AI per aziende.' },
-        { date: 'Giugno 2025 – Aprile 2026', role: 'Software Developer', company: 'Consulting AX & BI, Btree — Tirocinio extracurricolare', text: 'Power Apps, Power Automate, Power Pages e Power BI con tecnologie AI. Sviluppo di agenti Copilot, analisi documentale OCR e workflow integrati con Dynamics 365, SharePoint ed Excel.' },
-        { date: '2020 – 2025', role: 'Sviluppatrice Freelance', company: 'Web design e sviluppo', text: 'Siti responsive con HTML, CSS, Bootstrap e JavaScript. API REST, interfacce dinamiche, automazioni digitali, supporto tecnico e siti multilingue.' },
-        { date: 'Dicembre 2016 – Febbraio 2019', role: 'Assistente Amministrativo', company: 'BLS — Consolato Spagnolo, Tétouan', text: 'Gestione richieste di visto, coordinamento documentale con il Consolato, assistenza clienti e Outlook.' },
-        { date: 'Novembre 2011 – Novembre 2016', role: 'Agente Amministrativo', company: 'VFS Global — Consolato Spagnolo, Tétouan', text: 'Domande Schengen, sistema Acceda, gestione appuntamenti e ottimizzazione dei flussi operativi.' },
+        { date: 'Giugno 2025 – Aprile 2026', role: 'Software Developer', company: 'Consulting AX & BI, Btree — Tirocinio extracurricolare · progetti reali', text: 'Sviluppo di soluzioni Power Platform con Power Apps, Power Automate, Power Pages e Power BI, integrate con Copilot Studio e OCR: agenti intelligenti, workflow end-to-end con Dynamics 365, SharePoint ed Excel, analisi di documenti EPD e report, alert e monitoraggio dei processi.' },
+        { date: '2020 – 2025', role: 'Sviluppatrice Freelance', company: 'Web design e sviluppo', text: 'Siti e applicazioni web responsive con HTML, CSS, React, Bootstrap e JavaScript; API REST, interfacce dinamiche, automazioni digitali, supporto tecnico e siti multilingue.' },
+        { date: 'Dicembre 2016 – Febbraio 2019', role: 'Assistente Amministrativa', company: 'BLS — Consolato Spagnolo, Tétouan, Marocco', text: 'Gestione delle richieste di visto e delle pratiche amministrative, coordinamento con il Consolato, assistenza ai clienti e gestione documentale tramite Outlook.' },
+        { date: 'Novembre 2011 – Novembre 2016', role: 'Agente Amministrativa', company: 'VFS Global — Consolato Spagnolo, Tétouan, Marocco', text: 'Gestione delle domande di visto Schengen e delle pratiche con il sistema Acceda, assistenza clienti, appuntamenti e ottimizzazione dei flussi operativi.' },
+        { date: 'Gennaio 2008 – Gennaio 2010', role: 'Stage curriculare in Reti Informatiche', company: 'Amendis — Tétouan, Marocco', text: 'Supporto tecnico e assistenza reti, troubleshooting e collaborazione con il reparto IT.' },
       ],
     },
     projects: {
@@ -219,14 +220,12 @@ export const copy: Record<Language, LocaleCopy> = {
     education: {
       eyebrow: 'Apprendimento continuo',
       title: 'Formazione e certificazioni',
-      intro: 'Percorsi tecnici, formazione digitale e competenze linguistiche certificate.',
+      intro: 'Formazione tecnica in sviluppo web, reti informatiche e tecnologie digitali.',
       items: [
         { date: 'Marzo 2025 – Maggio 2025', title: 'Diploma di Qualifica Developer Full Stack', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Object-Oriented, C#, .NET, database, cybersecurity, IoT e principi di AI.' },
         { date: 'Gennaio 2024 – Aprile 2024', title: 'Certificato di Frequenza Web Designer (FAD)', place: 'Ced Service — Marche', text: 'Siti web, HTML, CSS, basi di JavaScript e software di design.' },
-        { date: '2026', title: 'Certificato di Inglese B2', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Certificazione di competenza linguistica livello B2.' },
-        { date: '2021', title: 'Certificato di Perfezionamento della Lingua Italiana — B1/B2', place: 'Università per Stranieri di Perugia', text: 'Perfezionamento della lingua italiana.' },
-        { date: '2008 – 2010', title: 'Diploma di Tecnico Specializzato in Reti Informatiche', place: 'OFPPT — Istituto Specializzato di Tecnologia Applicata, Tétouan', text: 'Percorso tecnico in reti informatiche.' },
-        { date: '2007 – 2008', title: 'Diploma di Maturità Scientifica', place: 'Liceo Charif Idrissi — Tétouan', text: 'Diploma di scuola secondaria scientifica.' },
+        { date: '2008 – 2010', title: 'Diploma di Tecnico Specializzato in Reti Informatiche', place: 'OFPPT — Istituto Specializzato di Tecnologia Applicata, Tétouan, Marocco', text: 'Formazione tecnica in reti informatiche.' },
+        { date: '2007 – 2008', title: 'Diploma di Maturità Scientifica', place: 'Liceo Charif Idrissi — Tétouan, Marocco', text: 'Diploma di scuola secondaria scientifica.' },
       ],
       certificatesEyebrow: 'Certificati disponibili',
       certificatesTitle: 'Certificazioni professionali',
@@ -237,11 +236,11 @@ export const copy: Record<Language, LocaleCopy> = {
       title: 'Comunicazione',
       intro: 'Competenze multilingue per lavorare con persone e aziende in contesti diversi.',
       items: [
-        { name: 'Arabo', level: 'Lingua madre', score: 100 },
-        { name: 'Italiano', level: 'C1 — Avanzato', score: 82 },
-        { name: 'Francese', level: 'C1 — Avanzato', score: 82 },
-        { name: 'Spagnolo', level: 'C1 — Avanzato', score: 82 },
-        { name: 'Inglese', level: 'B2 — Intermedio', score: 68 },
+        { name: 'Arabo', level: 'Lingua madre' },
+        { name: 'Italiano', level: 'C2 — Avanzato' },
+        { name: 'Francese', level: 'C2 — Avanzato' },
+        { name: 'Spagnolo', level: 'C1 — Avanzato' },
+        { name: 'Inglese', level: 'B2 — Intermedio' },
       ],
     },
     contacts: {
@@ -262,8 +261,8 @@ export const copy: Record<Language, LocaleCopy> = {
   en: {
     common: {
       downloadCV: 'Download CV',
-      pageTitle: 'Hala Slama | Full Stack Web & Power Platform Developer',
-      metaDescription: 'Professional portfolio of Hala Slama, Full Stack Web Developer and Power Platform Developer.',
+      pageTitle: 'Hala Slama | Power Platform & AI · Full Stack Web Developer',
+      metaDescription: 'Hala Slama’s portfolio: Power Platform, automation and AI, and full-stack web development.',
       homeLink: 'Back to Home',
       navigation: 'Main navigation',
       openMenu: 'Open menu',
@@ -285,7 +284,7 @@ export const copy: Record<Language, LocaleCopy> = {
     home: {
       available: 'Available for collaboration',
       role: 'Full Stack Web Developer | Power Platform & Copilot',
-      intro: 'With 6 years of Full Stack development experience and 2 years working with Microsoft Power Platform, I build web applications and process automations. I integrate document management and Copilot agents to turn operational needs into practical digital solutions.',
+      intro: 'I design intelligent digital solutions on Microsoft 365, combining Power Platform, Copilot and web development to simplify complex processes.',
       exploreProjects: 'Explore projects',
       featuredEyebrow: 'Featured',
       featuredTitle: 'Selected projects',
@@ -300,12 +299,12 @@ export const copy: Record<Language, LocaleCopy> = {
     },
     profile: {
       eyebrow: 'About me',
-      intro: 'Power Platform & AI Developer focused on digital transformation.',
+      intro: 'Power Platform & AI Developer · Automation & AI · Full Stack Web Developer.',
       kicker: 'Full Stack Web · Power Platform · Copilot',
       headline: 'I build digital solutions that make work easier.',
       paragraphs: [
-        'I work in web development and Microsoft Power Platform, focusing on process automation, document management and Copilot agent integration.',
-        'I take projects from analysis through delivery, combining business applications, automated workflows and web tools to digitize tasks and information.',
+        'I design intelligent, scalable solutions on Microsoft 365, combining automation, AI and web development. I build end-to-end systems with Copilot agents, Power Automate flows, Power Apps and Power Pages, as well as websites and web applications with JavaScript, React and Bootstrap.',
+        'I integrate Dynamics 365, SharePoint and Excel, and build document-analysis solutions with OCR and AI models. My goal is to turn manual work into reliable processes, reducing errors and handling time while improving operational efficiency and customer experience.',
       ],
       focusLabel: 'Areas of focus',
       focus: ['Intelligent automation', 'Business applications', 'Web experiences'],
@@ -321,7 +320,7 @@ export const copy: Record<Language, LocaleCopy> = {
       title: 'Skills',
       intro: 'Technologies and methods for building useful products and more efficient processes.',
       webTitle: 'Web development',
-      microsoftTitle: 'Microsoft & AI',
+      microsoftTitle: 'Power Platform, AI & integrations',
       businessTitle: 'Business & delivery',
       methods: ['OCR & Document AI', 'Requirements gathering', 'Process analysis and optimization', 'Digital consulting', 'Client management', 'Post-launch support'],
     },
@@ -331,10 +330,11 @@ export const copy: Record<Language, LocaleCopy> = {
       intro: 'From operational support to developing web and Microsoft solutions.',
       items: [
         { date: 'February 2026 – Present', role: 'Web Developer & Power Platform Developer', company: 'Freelance / Independent', text: 'Building tailored digital solutions, process automations and AI integrations for businesses.' },
-        { date: 'June 2025 – April 2026', role: 'Software Developer', company: 'Consulting AX & BI, Btree — Extracurricular internship', text: 'Power Apps, Power Automate, Power Pages and Power BI with AI technologies. Developed Copilot agents, OCR document analysis and workflows integrated with Dynamics 365, SharePoint and Excel.' },
-        { date: '2020 – 2025', role: 'Freelance Developer', company: 'Web design and development', text: 'Responsive websites with HTML, CSS, Bootstrap and JavaScript. REST APIs, dynamic interfaces, digital automations, technical support and multilingual websites.' },
+        { date: 'June 2025 – April 2026', role: 'Software Developer', company: 'Consulting AX & BI, Btree — Extracurricular internship · real projects', text: 'Built Power Platform solutions with Power Apps, Power Automate, Power Pages and Power BI, integrated with Copilot Studio and OCR: intelligent agents, end-to-end workflows with Dynamics 365, SharePoint and Excel, EPD/report document analysis, alerts and process monitoring.' },
+        { date: '2020 – 2025', role: 'Freelance Developer', company: 'Web design and development', text: 'Built responsive websites and web applications with HTML, CSS, React, Bootstrap and JavaScript, REST APIs and dynamic interfaces; delivered digital automation, technical support and multilingual websites.' },
         { date: 'December 2016 – February 2019', role: 'Administrative Assistant', company: 'BLS — Spanish Consulate, Tétouan', text: 'Managed visa applications, coordinated documents with the Consulate, assisted clients and used Outlook.' },
         { date: 'November 2011 – November 2016', role: 'Administrative Agent', company: 'VFS Global — Spanish Consulate, Tétouan', text: 'Handled Schengen applications, the Acceda system and appointments, and optimized operational workflows.' },
+        { date: 'January 2008 – January 2010', role: 'Curricular internship in Computer Networks', company: 'Amendis — Tétouan, Morocco', text: 'Provided technical and network support, troubleshooting and assistance to the IT department.' },
       ],
     },
     projects: {
@@ -360,14 +360,12 @@ export const copy: Record<Language, LocaleCopy> = {
     education: {
       eyebrow: 'Continuous learning',
       title: 'Education & certifications',
-      intro: 'Technical training, digital education and certified language skills.',
+      intro: 'Technical training in web development, computer networks and digital technologies.',
       items: [
         { date: 'March 2025 – May 2025', title: 'Full Stack Developer Qualification Diploma', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'Object-oriented programming, C#, .NET, databases, cybersecurity, IoT and AI fundamentals.' },
         { date: 'January 2024 – April 2024', title: 'Web Designer Attendance Certificate (distance learning)', place: 'Ced Service — Marche', text: 'Websites, HTML, CSS, JavaScript fundamentals and design software.' },
-        { date: '2026', title: 'B2 English Certificate', place: 'Zefiro Sistemi e Formazione — Perugia', text: 'English language proficiency certification, level B2.' },
-        { date: '2021', title: 'Italian Language Proficiency Certificate — B1/B2', place: 'University for Foreigners of Perugia', text: 'Advanced Italian language training.' },
-        { date: '2008 – 2010', title: 'Specialist Diploma in Computer Networks', place: 'OFPPT — Specialized Institute of Applied Technology, Tétouan', text: 'Technical studies in computer networking.' },
-        { date: '2007 – 2008', title: 'Scientific High School Diploma', place: 'Charif Idrissi High School — Tétouan', text: 'Scientific secondary school diploma.' },
+        { date: '2008 – 2010', title: 'Specialist Diploma in Computer Networks', place: 'OFPPT — Specialized Institute of Applied Technology, Tétouan, Morocco', text: 'Technical training in computer networking.' },
+        { date: '2007 – 2008', title: 'Scientific High School Diploma', place: 'Charif Idrissi High School — Tétouan, Morocco', text: 'Scientific secondary school diploma.' },
       ],
       certificatesEyebrow: 'Available certificates',
       certificatesTitle: 'Professional certifications',
@@ -378,11 +376,11 @@ export const copy: Record<Language, LocaleCopy> = {
       title: 'Communication',
       intro: 'Multilingual skills for working with people and businesses in diverse contexts.',
       items: [
-        { name: 'Arabic', level: 'Native', score: 100 },
-        { name: 'Italian', level: 'C1 — Advanced', score: 82 },
-        { name: 'French', level: 'C1 — Advanced', score: 82 },
-        { name: 'Spanish', level: 'C1 — Advanced', score: 82 },
-        { name: 'English', level: 'B2 — Upper intermediate', score: 68 },
+        { name: 'Arabic', level: 'Native' },
+        { name: 'Italian', level: 'C2 — Advanced' },
+        { name: 'French', level: 'C2 — Advanced' },
+        { name: 'Spanish', level: 'C1 — Advanced' },
+        { name: 'English', level: 'B2 — Upper intermediate' },
       ],
     },
     contacts: {
@@ -403,8 +401,8 @@ export const copy: Record<Language, LocaleCopy> = {
   fr: {
     common: {
       downloadCV: 'Télécharger mon CV',
-      pageTitle: 'Hala Slama | Développeuse Web Full Stack & Power Platform',
-      metaDescription: 'Portfolio professionnel de Hala Slama, développeuse Web Full Stack et Power Platform.',
+      pageTitle: 'Hala Slama | Power Platform & IA · Développement Web Full Stack',
+      metaDescription: 'Portfolio de Hala Slama : Power Platform, automatisation et IA, développement web full stack.',
       homeLink: 'Retour à l’accueil',
       navigation: 'Navigation principale',
       openMenu: 'Ouvrir le menu',
@@ -426,7 +424,7 @@ export const copy: Record<Language, LocaleCopy> = {
     home: {
       available: 'Disponible pour de nouvelles collaborations',
       role: 'Développeuse Web Full Stack | Power Platform & Copilot',
-      intro: 'Avec 6 ans d’expérience en développement Full Stack et 2 ans sur Microsoft Power Platform, je réalise des applications web et des automatisations de processus. J’intègre la gestion documentaire et des agents Copilot pour transformer les besoins opérationnels en solutions numériques concrètes.',
+      intro: 'Je conçois des solutions numériques intelligentes sur Microsoft 365 en associant Power Platform, Copilot et développement web pour simplifier les processus complexes.',
       exploreProjects: 'Découvrir les projets',
       featuredEyebrow: 'À la une',
       featuredTitle: 'Projets sélectionnés',
@@ -441,12 +439,12 @@ export const copy: Record<Language, LocaleCopy> = {
     },
     profile: {
       eyebrow: 'À propos',
-      intro: 'Développeuse Power Platform & IA, spécialisée dans la transformation numérique.',
+      intro: 'Développement Power Platform & IA · Automatisation & IA · Développement Web Full Stack.',
       kicker: 'Full Stack Web · Power Platform · Copilot',
       headline: 'Je crée des solutions numériques qui simplifient le travail.',
       paragraphs: [
-        'Je travaille dans le développement web et Microsoft Power Platform, avec un intérêt particulier pour l’automatisation des processus, la gestion documentaire et l’intégration d’agents Copilot.',
-        'J’accompagne les projets de l’analyse à la réalisation, en combinant applications métier, workflows automatisés et outils web pour numériser les activités et les informations.',
+        'Je conçois des solutions intelligentes et évolutives sur Microsoft 365, en associant automatisation, intelligence artificielle et développement web. Je réalise des systèmes de bout en bout avec des agents Copilot, des flux Power Automate, des applications Power Apps et des portails Power Pages, ainsi que des sites et applications web en JavaScript, React et Bootstrap.',
+        'J’intègre Dynamics 365, SharePoint et Excel, et développe des solutions d’analyse documentaire avec OCR et modèles d’IA. Mon objectif est de transformer les tâches manuelles en processus fiables, de réduire les erreurs et les délais, et d’améliorer l’efficacité opérationnelle et l’expérience client.',
       ],
       focusLabel: 'Domaines d’intervention',
       focus: ['Automatisations intelligentes', 'Applications métier', 'Expériences web'],
@@ -462,7 +460,7 @@ export const copy: Record<Language, LocaleCopy> = {
       title: 'Compétences',
       intro: 'Des technologies et méthodes pour créer des produits utiles et des processus plus efficaces.',
       webTitle: 'Développement web',
-      microsoftTitle: 'Microsoft & IA',
+      microsoftTitle: 'Power Platform, IA & intégrations',
       businessTitle: 'Conseil & livraison',
       methods: ['OCR & Document AI', 'Recueil des besoins', 'Analyse et optimisation des processus', 'Conseil numérique', 'Gestion de la relation client', 'Assistance après lancement'],
     },
@@ -472,10 +470,11 @@ export const copy: Record<Language, LocaleCopy> = {
       intro: 'De l’assistance opérationnelle au développement de solutions web et Microsoft.',
       items: [
         { date: 'Février 2026 – aujourd’hui', role: 'Développeuse Web & Power Platform', company: 'Freelance / indépendante', text: 'Développement de solutions numériques sur mesure, automatisation des processus et intégration de l’IA pour les entreprises.' },
-        { date: 'Juin 2025 – avril 2026', role: 'Développeuse logiciel', company: 'Consulting AX & BI, Btree — Stage extra-curriculaire', text: 'Power Apps, Power Automate, Power Pages et Power BI avec des technologies d’IA. Développement d’agents Copilot, analyse documentaire OCR et workflows intégrés à Dynamics 365, SharePoint et Excel.' },
-        { date: '2020 – 2025', role: 'Développeuse freelance', company: 'Conception et développement web', text: 'Sites responsive avec HTML, CSS, Bootstrap et JavaScript. API REST, interfaces dynamiques, automatisations numériques, assistance technique et sites multilingues.' },
+        { date: 'Juin 2025 – avril 2026', role: 'Développeuse logiciel', company: 'Consulting AX & BI, Btree — Stage extra-curriculaire · projets réels', text: 'Développement de solutions Power Platform avec Power Apps, Power Automate, Power Pages et Power BI, intégrées à Copilot Studio et à l’OCR : agents intelligents, workflows de bout en bout avec Dynamics 365, SharePoint et Excel, analyse documentaire EPD et reportings, alertes et suivi des processus.' },
+        { date: '2020 – 2025', role: 'Développeuse freelance', company: 'Conception et développement web', text: 'Sites et applications web responsive avec HTML, CSS, React, Bootstrap et JavaScript, API REST et interfaces dynamiques ; automatisations numériques, assistance technique et sites multilingues.' },
         { date: 'Décembre 2016 – février 2019', role: 'Assistante administrative', company: 'BLS — Consulat d’Espagne, Tétouan', text: 'Gestion des demandes de visa, coordination des documents avec le Consulat, accompagnement des clients et utilisation d’Outlook.' },
         { date: 'Novembre 2011 – novembre 2016', role: 'Agente administrative', company: 'VFS Global — Consulat d’Espagne, Tétouan', text: 'Gestion des demandes Schengen, du système Acceda et des rendez-vous, et optimisation des processus opérationnels.' },
+        { date: 'Janvier 2008 – janvier 2010', role: 'Stage curriculaire en réseaux informatiques', company: 'Amendis — Tétouan, Maroc', text: 'Assistance technique et réseau, dépannage et collaboration avec le service informatique.' },
       ],
     },
     projects: {
@@ -501,14 +500,12 @@ export const copy: Record<Language, LocaleCopy> = {
     education: {
       eyebrow: 'Formation continue',
       title: 'Formation et certifications',
-      intro: 'Formation technique, compétences numériques et certifications linguistiques.',
+      intro: 'Formation technique en développement web, réseaux informatiques et technologies numériques.',
       items: [
         { date: 'Mars 2025 – mai 2025', title: 'Diplôme de qualification en développement Full Stack', place: 'Zefiro Sistemi e Formazione — Pérouse', text: 'Programmation orientée objet, C#, .NET, bases de données, cybersécurité, IoT et fondamentaux de l’IA.' },
         { date: 'Janvier 2024 – avril 2024', title: 'Certificat de formation Web Designer (à distance)', place: 'Ced Service — Marches', text: 'Sites web, HTML, CSS, bases de JavaScript et logiciels de conception.' },
-        { date: '2026', title: 'Certificat d’anglais B2', place: 'Zefiro Sistemi e Formazione — Pérouse', text: 'Certification de compétence en anglais, niveau B2.' },
-        { date: '2021', title: 'Certificat de perfectionnement en italien — B1/B2', place: 'Université pour étrangers de Pérouse', text: 'Perfectionnement de la langue italienne.' },
-        { date: '2008 – 2010', title: 'Diplôme de technicienne spécialisée en réseaux informatiques', place: 'OFPPT — Institut spécialisé de technologie appliquée, Tétouan', text: 'Formation technique en réseaux informatiques.' },
-        { date: '2007 – 2008', title: 'Baccalauréat scientifique', place: 'Lycée Charif Idrissi — Tétouan', text: 'Diplôme de l’enseignement secondaire scientifique.' },
+        { date: '2008 – 2010', title: 'Diplôme de technicienne spécialisée en réseaux informatiques', place: 'OFPPT — Institut spécialisé de technologie appliquée, Tétouan, Maroc', text: 'Formation technique en réseaux informatiques.' },
+        { date: '2007 – 2008', title: 'Baccalauréat scientifique', place: 'Lycée Charif Idrissi — Tétouan, Maroc', text: 'Diplôme de l’enseignement secondaire scientifique.' },
       ],
       certificatesEyebrow: 'Certificats disponibles',
       certificatesTitle: 'Certifications professionnelles',
@@ -519,11 +516,11 @@ export const copy: Record<Language, LocaleCopy> = {
       title: 'Communication',
       intro: 'Des compétences multilingues pour travailler avec des personnes et des entreprises dans des contextes variés.',
       items: [
-        { name: 'Arabe', level: 'Langue maternelle', score: 100 },
-        { name: 'Italien', level: 'C1 — Avancé', score: 82 },
-        { name: 'Français', level: 'C1 — Avancé', score: 82 },
-        { name: 'Espagnol', level: 'C1 — Avancé', score: 82 },
-        { name: 'Anglais', level: 'B2 — Intermédiaire avancé', score: 68 },
+        { name: 'Arabe', level: 'Langue maternelle' },
+        { name: 'Italien', level: 'C2 — Avancé' },
+        { name: 'Français', level: 'C2 — Avancé' },
+        { name: 'Espagnol', level: 'C1 — Avancé' },
+        { name: 'Anglais', level: 'B2 — Intermédiaire avancé' },
       ],
     },
     contacts: {
@@ -550,8 +547,8 @@ type ProjectTranslation = Pick<Project, 'title' | 'description' | 'need' | 'cont
 export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string, ProjectTranslation>> = {
   en: {
     'confronto-alert-epd': {
-      title: 'EPD Comparison & Alerts',
-      description: 'Compares environmental product declarations, highlights changes and emails summaries and charts.',
+      title: 'AI EPD Analyzer',
+      description: 'Reads EPD PDFs with OCR and AI, extracts indicators and generates reports to compare environmental declarations.',
       need: 'Quickly compare different versions of an EPD and share the findings with relevant stakeholders.',
       contribution: 'Designed the version discovery flow, extraction of relevant data and the summary report.',
       operation: 'When a new PDF arrives, the flow retrieves recent EPDs for the same product (up to three, when available), extracts the data and compares indicators. The report shows values, absolute and percentage differences, trends, a summary and supporting evidence. It compares both the previous document and the available history.',
@@ -594,8 +591,8 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       imageAlt: 'Procurement Supplier AI Agent with contracts, invoices and an Adaptive Card action',
     },
     'customer-satisfaction': {
-      title: 'Customer Satisfaction',
-      description: 'Digitizes paper surveys with AI Builder, records results in Excel and alerts the team when scores are below 3/5.',
+      title: 'Customer Satisfaction Automation',
+      description: 'Analyzes customer feedback, records results and alerts the team when satisfaction scores are low.',
       need: 'Process paper feedback and promptly flag critical scores.',
       contribution: 'Configured survey intake, AI Builder field extraction, Excel logging and notifications.',
       operation: 'Uploading a scanned PDF to OneDrive starts the flow. AI Builder extracts scores and comments, Power Automate records the data in Excel and Outlook emails the team when a score is below 3/5.',
@@ -612,8 +609,8 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       imageAlt: 'CS AutoFlow agent in Teams querying alerts recorded in Excel',
     },
     'misurazioni-glicemia': {
-      title: 'Blood Glucose Readings',
-      description: 'A demo for recording measurements through an agent and sending the data to Power BI.',
+      title: 'Copilot Healthcare Assistant',
+      description: 'A demo AI agent for recording and monitoring blood glucose data and making it available in Power BI.',
       need: 'Demonstrate conversational health-data entry followed by visualization.',
       contribution: 'Designed the agent interaction and data connection for reporting.',
       operation: 'The agent collects a measurement, records it in the configured repository and makes the data available to the Power BI model.',
@@ -628,12 +625,12 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       result: 'Automates scheduled reminders using structured data.',
     },
     'automazione-documentale-duvri': {
-      title: 'DUVRI Document Automation',
-      description: 'Automates DUVRI document preparation from Excel, including maps and the final PDF with attachments.',
+      title: 'Automated Document Generation',
+      description: 'Automates Word document completion from Excel and generates a final PDF with maps and attachments.',
       need: 'Prepare repetitive DUVRI documentation from data and attachments organized in Excel.',
       contribution: 'Handled analysis, development, testing and deployment of the desktop flow, automating document completion and assembly.',
-      operation: 'Power Automate Desktop reads Excel, selects templates based on the East/West Tuscany area, fills documents, retrieves a Google Maps map, merges attachments and prepares the final PDF. It then updates the status in Excel.',
-      result: 'More consistent documents and traceable processing. The materials estimate a 90% reduction in preparation time.',
+      operation: 'Power Automate Desktop reads Excel, selects the Word template for East or West Tuscany, completes the data, finds the address in Google Maps and adjusts the zoom. It generates the PDF with map and attachments, then updates the status in Excel.',
+      result: 'Standardizes document preparation and makes processing status traceable in Excel.',
       imageAlt: 'DUVRI automation from Excel through to the final PDF',
     },
     'fiber-project-management': {
@@ -641,7 +638,7 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       description: 'A Canvas App for managing the fiber-optic project lifecycle, from work order to closure.',
       need: 'Centralize FTTH/FTTC projects, work orders, activities, site surveys and approvals.',
       contribution: 'Developed a Power Apps Canvas App with dashboards and screens to enter, update and monitor data.',
-      operation: 'Dataverse manages relational data; Power Automate supports notifications, deadlines and approvals, while SharePoint stores technical documents. Managers and technicians update their respective activities.',
+      operation: 'Dataverse stores the data, Power Fx handles app logic and YAML defines its custom interface. Power Automate sends reminders and manages approvals.',
       result: 'The documented solution centralizes information and improves traceability from work-order creation to closure.',
     },
     'portfolio-geometra': {
@@ -679,8 +676,8 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
   },
   fr: {
     'confronto-alert-epd': {
-      title: 'Comparaison et alertes EPD',
-      description: 'Compare les déclarations environnementales de produits, met en évidence les écarts et envoie des synthèses et graphiques par e-mail.',
+      title: 'AI EPD Analyzer',
+      description: 'Lit les PDF EPD avec OCR et IA, extrait les indicateurs et génère des rapports pour comparer les déclarations environnementales.',
       need: 'Comparer rapidement différentes versions d’une déclaration EPD et partager les résultats avec les personnes concernées.',
       contribution: 'Conception du flux de recherche des versions, de l’extraction des données pertinentes et du rapport de synthèse.',
       operation: 'À la réception d’un nouveau PDF, le flux récupère les EPD récentes du même produit (jusqu’à trois si elles sont disponibles), extrait les données et compare les indicateurs. Le rapport présente les valeurs, les écarts absolus et en pourcentage, les tendances, une synthèse et les éléments justificatifs. Il compare le document précédent ainsi que l’historique disponible.',
@@ -723,8 +720,8 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       imageAlt: 'Procurement Supplier AI Agent avec contrats, factures et action via Adaptive Card',
     },
     'customer-satisfaction': {
-      title: 'Customer Satisfaction',
-      description: 'Numérise les questionnaires papier avec AI Builder, enregistre les résultats dans Excel et alerte l’équipe pour les scores inférieurs à 3/5.',
+      title: 'Customer Satisfaction Automation',
+      description: 'Analyse les retours clients, enregistre les résultats et alerte l’équipe lorsque les scores de satisfaction sont faibles.',
       need: 'Traiter les retours papier et signaler rapidement les notes critiques.',
       contribution: 'Configuration de la réception des questionnaires, de l’extraction AI Builder, de l’enregistrement Excel et des notifications.',
       operation: 'Le dépôt d’un PDF numérisé dans OneDrive déclenche le flux. AI Builder extrait les notes et commentaires, Power Automate enregistre les données dans Excel et Outlook envoie un e-mail à l’équipe si une note est inférieure à 3/5.',
@@ -741,8 +738,8 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       imageAlt: 'Agent CS AutoFlow dans Teams consultant les alertes enregistrées dans Excel',
     },
     'misurazioni-glicemia': {
-      title: 'Mesures de glycémie',
-      description: 'Démo de saisie de mesures via un agent et d’envoi des données vers Power BI.',
+      title: 'Copilot Healthcare Assistant',
+      description: 'Agent IA de démonstration pour enregistrer et suivre les données glycémiques, puis les rendre disponibles dans Power BI.',
       need: 'Démontrer la saisie conversationnelle de données de santé puis leur visualisation.',
       contribution: 'Conception de l’interaction avec l’agent et de la connexion aux données pour le reporting.',
       operation: 'L’agent recueille une mesure, l’enregistre dans le référentiel configuré et rend les données disponibles au modèle Power BI.',
@@ -757,12 +754,12 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       result: 'Automatise les rappels planifiés à partir de données structurées.',
     },
     'automazione-documentale-duvri': {
-      title: 'Automatisation documentaire DUVRI',
-      description: 'Automatise la préparation des documents DUVRI à partir d’Excel, y compris les cartes et le PDF final avec ses annexes.',
+      title: 'Génération automatique de documents',
+      description: 'Automatise le remplissage de documents Word à partir d’Excel et génère le PDF final avec carte et annexes.',
       need: 'Préparer des documents DUVRI répétitifs à partir de données et de pièces jointes organisées dans Excel.',
       contribution: 'Prise en charge de l’analyse, du développement, des tests et du déploiement du flux desktop, avec automatisation du remplissage et de l’assemblage des documents.',
-      operation: 'Power Automate Desktop lit Excel, sélectionne les modèles selon la zone Toscane Est/Ouest, complète les documents, récupère une carte Google Maps, fusionne les pièces jointes et prépare le PDF final. Le statut est ensuite mis à jour dans Excel.',
-      result: 'Documents plus homogènes et traitements traçables. Les supports indiquent une réduction estimée de 90 % du temps de préparation.',
+      operation: 'Power Automate Desktop lit Excel, sélectionne le modèle Word pour la Toscane Est ou Ouest, complète les données, recherche l’adresse dans Google Maps et règle le zoom. Il génère le PDF avec la carte et les annexes, puis met à jour le statut dans Excel.',
+      result: 'Standardise la préparation des documents et rend le suivi du traitement traçable dans Excel.',
       imageAlt: 'Automatisation DUVRI, depuis Excel jusqu’à la génération du PDF final',
     },
     'fiber-project-management': {
@@ -770,7 +767,7 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
       description: 'Canvas App pour gérer le cycle de vie des projets de fibre optique, de la commande à la clôture.',
       need: 'Centraliser les projets FTTH/FTTC, les commandes, les activités, les visites de site et les validations.',
       contribution: 'Développement d’une Canvas App Power Apps avec tableaux de bord et écrans de saisie, de mise à jour et de suivi.',
-      operation: 'Dataverse gère les données relationnelles ; Power Automate prend en charge les notifications, les échéances et les validations, tandis que SharePoint stocke les documents techniques. Les responsables et les techniciens mettent à jour leurs activités respectives.',
+      operation: 'Dataverse stocke les données, Power Fx gère la logique de l’application et YAML définit son interface personnalisée. Power Automate envoie les rappels et gère les approbations.',
       result: 'La solution documentée centralise les informations et améliore la traçabilité, de la création à la clôture des commandes.',
     },
     'portfolio-geometra': {
@@ -809,10 +806,12 @@ export const projectTranslations: Record<Exclude<Language, 'it'>, Record<string,
 }
 
 export function getCvUrl(language: Language) {
-  const file = language === 'it'
-    ? 'Hala_Slama_CV_Power_Platform_Developer_2026-11.pdf'
-    : 'Hala_Slama_CV_Power_Platform_Developer_EN.pdf'
-  return `${import.meta.env.BASE_URL}${file}`
+  const files: Record<Language, string> = {
+    it: 'Hala_Slama_CV_Power_Platform_Developer_2026-11.pdf',
+    en: 'Hala_Slama_CV_Power_Platform_Developer_EN.pdf',
+    fr: 'Hala_Slama_CV_Power_Platform_Developer_FR.pdf',
+  }
+  return `${import.meta.env.BASE_URL}${files[language]}`
 }
 
 export function getLocalizedProjects(language: Language, projects: Project[]): Project[] {

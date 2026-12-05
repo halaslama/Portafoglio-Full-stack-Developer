@@ -24,37 +24,37 @@ function useSite() {
   return useContext(SiteContext)
 }
 
-const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; mark: string; color: string }> = {
-  'Power Automate': { glyph: Workflow, mark: 'PA', color: '#2693FF' },
-  'Power Automate Desktop': { glyph: Workflow, mark: 'PA', color: '#2693FF' },
-  SharePoint: { glyph: Share2, mark: 'S', color: '#038387' },
-  'AI Builder': { glyph: Sparkles, mark: 'AI', color: '#C45CCB' },
-  Outlook: { glyph: Mail, mark: 'O', color: '#1686D9' },
-  'Power Apps': { glyph: AppWindow, mark: 'P', color: '#D34AB5' },
-  'Canvas App': { glyph: AppWindow, mark: 'CA', color: '#9B6AD6' },
-  HTML: { icon: siHtml5, mark: '5', color: '#E34F26' },
-  CSS: { icon: siCss, mark: 'CSS', color: '#663399' },
-  Bootstrap: { icon: siBootstrap, mark: 'B', color: '#7952B3' },
-  JavaScript: { icon: siJavascript, mark: 'JS', color: '#F7DF1E' },
-  TypeScript: { icon: siTypescript, mark: 'TS', color: '#3178C6' },
-  React: { icon: siReact, mark: 'R', color: '#61DAFB' },
-  Vite: { icon: siVite, mark: 'V', color: '#646CFF' },
-  'Node.js': { icon: siNodedotjs, mark: 'N', color: '#5FA04E' },
-  '.NET': { icon: siDotnet, mark: '.NET', color: '#512BD4' },
-  'Copilot Studio': { glyph: Sparkles, mark: 'CS', color: '#A78BFA' },
-  'Office Scripts': { glyph: FileCode2, mark: 'OS', color: '#D83B01' },
-  Excel: { glyph: FileSpreadsheet, mark: 'X', color: '#217346' },
-  Word: { glyph: Files, mark: 'W', color: '#185ABD' },
-  'Adaptive Card': { glyph: AppWindow, mark: 'AC', color: '#8B5CF6' },
-  Teams: { glyph: UsersRound, mark: 'T', color: '#6264A7' },
-  'Power BI': { glyph: BarChart3, mark: 'BI', color: '#F2C811' },
-  'Google Maps': { icon: siGooglemaps, mark: 'G', color: '#4285F4' },
-  Dataverse: { glyph: Database, mark: 'DV', color: '#7353BA' },
-  'Document analysis': { glyph: ScanText, mark: 'DA', color: '#B36AE2' },
-  AI: { glyph: Sparkles, mark: 'AI', color: '#B36AE2' },
-  PDF: { glyph: Files, mark: 'PDF', color: '#F04452' },
-  'C#': { mark: 'C#', color: '#9B4F96' },
-  SQL: { mark: 'SQL', color: '#4285A5' },
+const technologyLogos: Record<string, { icon?: SimpleIcon; glyph?: LucideIcon; mark: string }> = {
+  'Power Automate': { glyph: Workflow, mark: 'PA' },
+  'Power Automate Desktop': { glyph: Workflow, mark: 'PA' },
+  SharePoint: { glyph: Share2, mark: 'S' },
+  'AI Builder': { glyph: Sparkles, mark: 'AI' },
+  Outlook: { glyph: Mail, mark: 'O' },
+  'Power Apps': { glyph: AppWindow, mark: 'P' },
+  'Canvas App': { glyph: AppWindow, mark: 'CA' },
+  HTML: { icon: siHtml5, mark: '5' },
+  CSS: { icon: siCss, mark: 'CSS' },
+  Bootstrap: { icon: siBootstrap, mark: 'B' },
+  JavaScript: { icon: siJavascript, mark: 'JS' },
+  TypeScript: { icon: siTypescript, mark: 'TS' },
+  React: { icon: siReact, mark: 'R' },
+  Vite: { icon: siVite, mark: 'V' },
+  'Node.js': { icon: siNodedotjs, mark: 'N' },
+  '.NET': { icon: siDotnet, mark: '.NET' },
+  'Copilot Studio': { glyph: Sparkles, mark: 'CS' },
+  'Office Scripts': { glyph: FileCode2, mark: 'OS' },
+  Excel: { glyph: FileSpreadsheet, mark: 'X' },
+  Word: { glyph: Files, mark: 'W' },
+  'Adaptive Card': { glyph: AppWindow, mark: 'AC' },
+  Teams: { glyph: UsersRound, mark: 'T' },
+  'Power BI': { glyph: BarChart3, mark: 'BI' },
+  'Google Maps': { icon: siGooglemaps, mark: 'G' },
+  Dataverse: { glyph: Database, mark: 'DV' },
+  'Document analysis': { glyph: ScanText, mark: 'DA' },
+  AI: { glyph: Sparkles, mark: 'AI' },
+  PDF: { glyph: Files, mark: 'PDF' },
+  'C#': { mark: 'C#' },
+  SQL: { mark: 'SQL' },
 }
 
 const navItems = [
@@ -119,7 +119,7 @@ function App() {
         <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
           <div className="brand-row">
             <a className="brand" href="#home" aria-label={text.common.homeLink}>
-              <img src={`${import.meta.env.BASE_URL}images/hala-logo.png`} alt="" />
+              <BrandMark />
             </a>
             <button className="menu-close" onClick={() => setMenuOpen(false)} aria-label={text.common.closeMenu}><X size={20} /></button>
           </div>
@@ -141,6 +141,13 @@ function App() {
         <main className="main-area">
           <header className="topbar">
             <button className="menu-button" onClick={() => setMenuOpen(true)} aria-label={text.common.openMenu}><Menu size={22} /></button>
+            <nav className="topbar-nav" aria-label={text.common.navigation}>
+              {navItems.map(({ id, key }) => (
+                <a key={id} href={`#${id}`} className={activeNav === id ? 'active' : ''}>
+                  {text.nav[key]}
+                </a>
+              ))}
+            </nav>
             <LanguageSelector className="topbar-language-switch" language={language} onChange={setLanguage} />
           </header>
 
@@ -212,9 +219,10 @@ function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: str
 function HomeSection() {
   const { language, projects: projectList } = useSite()
   const text = copy[language]
+  const featuredOrder = ['fiber-project-management', 'automazione-documentale-duvri', 'confronto-alert-epd']
   const featured = projectList.filter(p =>
-    ['confronto-alert-epd', 'fiber-project-management', 'teamcar'].includes(p.slug)
-  )
+    featuredOrder.includes(p.slug)
+  ).sort((a, b) => featuredOrder.indexOf(a.slug) - featuredOrder.indexOf(b.slug))
   return (
     <div className="home-section">
       <section className="hero">
@@ -228,24 +236,13 @@ function HomeSection() {
             <a className="secondary-button" href={getCvUrl(language)} download><Download size={17} /> {text.common.downloadCV}</a>
           </div>
         </div>
-        <div className="hero-mark" aria-hidden="true">
-          <div className="ai-stage">
-            <div className="ai-glow" />
-            <div className="ai-orbit orbit-a" />
-            <div className="ai-orbit orbit-b" />
-            <div className="ai-orbit orbit-c" />
-            <div className="ai-core">
-              <div className="ai-core-grid" />
-              <span>AI</span>
-            </div>
-            <div className="data-card data-card-one"><strong>{text.home.aiCards[0]}</strong></div>
-            <div className="data-card data-card-two"><strong>{text.home.aiCards[1]}</strong></div>
-            <div className="data-card data-card-three"><strong>{text.home.aiCards[2]}</strong></div>
-            <div className="data-card data-card-five"><strong>Apps</strong></div>
-            <span className="signal-dot dot-one" />
-            <span className="signal-dot dot-two" />
-            <span className="signal-dot dot-three" />
-            <span className="signal-dot dot-four" />
+        <div className="hero-mark">
+          <div className="hero-portrait">
+            <img src={profilePhotoUrl} alt="" />
+          </div>
+          <div className="hero-socials">
+            <a href="https://www.linkedin.com/in/hala-slama-b87505133" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin className="linkedin-logo" size={18} /></a>
+            <a href="https://github.com/halaslama" target="_blank" rel="noreferrer" aria-label="GitHub"><Github className="github-logo" size={18} /></a>
           </div>
         </div>
       </section>
@@ -304,7 +301,6 @@ function ProfiloSection() {
         </div>
         <div className="profile-portrait">
           <img src={profilePhotoUrl} alt={text.portraitAlt} />
-          <span className="profile-portrait-label">Hala Slama <span>{text.portraitRole}</span></span>
         </div>
       </article>
     </>
@@ -314,8 +310,13 @@ function ProfiloSection() {
 function CompetenzeSection() {
   const { language } = useSite()
   const text = copy[language]
-  const web = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'C#', '.NET', 'React', 'Node.js', 'Bootstrap', 'SQL']
-  const microsoft = ['Power Apps', 'Power Automate Cloud', 'Power Automate Desktop', 'Power Pages', 'Power BI', 'Copilot Studio', 'AI Builder', 'SharePoint', 'Dynamics 365']
+  const web = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'C#', 'Java', 'SQL', 'React', 'Node.js', 'Bootstrap', 'GitHub']
+  const microsoft = [
+    'Power Apps (Canvas)', 'Power Automate Cloud', 'Power Automate Desktop', 'Power Pages',
+    'Power BI', 'Dataverse', 'Power Fx', 'YAML', 'Copilot Studio', 'OCR & Document AI',
+    'Machine Learning', 'Prompt Engineering', 'n8n', 'Claude', 'Microsoft 365',
+    'SharePoint', 'OneDrive', 'Dynamics 365', 'Excel',
+  ]
   return (
     <>
       <SectionHeading eyebrow={text.skills.eyebrow} title={text.skills.title} intro={text.skills.intro} />
@@ -364,7 +365,7 @@ function ProgettiSection() {
   const { language, projects: projectList } = useSite()
   const text = copy[language]
   const [filter, setFilter] = useState<'Tutti' | ProjectCategory>('Tutti')
-  const featuredOrder = ['confronto-alert-epd', 'fiber-project-management', 'teamcar']
+  const featuredOrder = ['fiber-project-management', 'automazione-documentale-duvri', 'confronto-alert-epd']
   const filtered = (filter === 'Tutti' ? [...projectList] : projectList.filter(project => project.category === filter))
     .sort((a, b) => {
       const aOrder = featuredOrder.indexOf(a.slug)
@@ -436,6 +437,15 @@ function MicrosoftMark() {
   )
 }
 
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 230 170" aria-hidden="true" focusable="false">
+      <text className="brand-mark-h" x="-2" y="148">H</text>
+      <text className="brand-mark-s" x="85" y="148">S</text>
+    </svg>
+  )
+}
+
 function TechList({ technologies }: { technologies: string[] }) {
   return (
     <div className="tech-list">
@@ -448,15 +458,15 @@ function TechList({ technologies }: { technologies: string[] }) {
                 <path fill={`#${brand.icon.hex}`} d={brand.icon.path} />
               </svg>
             ) : brand?.glyph ? (
-              <span className="tech-glyph" style={{ color: brand.color }} aria-hidden="true">
+              <span className="tech-glyph" style={{ color: '#6D4840' }} aria-hidden="true">
                 <brand.glyph size={16} strokeWidth={2.2} />
               </span>
             ) : (
               <span
                 className="tech-logo-mark"
                 style={{
-                  color: brand?.color || '#C4B5FD',
-                  backgroundColor: `${brand?.color || '#C4B5FD'}22`,
+                  color: '#6D4840',
+                  backgroundColor: '#EBD3CF',
                 }}
                 aria-hidden="true"
               >
@@ -512,7 +522,7 @@ function ProjectDetail({ slug }: { slug: string }) {
           <TechList technologies={project.technologies} />
         </div>
         <div className="detail-actions">
-          {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github size={17} /> GitHub</a>}
+          {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github className="github-logo" size={17} /> GitHub</a>}
           {project.demo
             ? <a className="secondary-button" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={17} /> {text.openDemo}</a>
             : <button className="secondary-button" disabled><ExternalLink size={17} /> {text.unavailableDemo}</button>}
@@ -529,12 +539,10 @@ function DetailBlock({ title, text }: { title: string; text: string }) {
 function FormazioneSection() {
   const { language } = useSite()
   const text = copy[language].education
-  const certificates = [
-    { title: 'Agentic AI Qualified', issuer: 'Cloud Champion', date: language === 'it' ? '7 agosto 2025' : language === 'en' ? 'August 7, 2025' : '7 août 2025', file: 'cloud-champion-agentic-ai.pdf' },
-    { title: 'FullStack Web Development: Node | Express | MongoDB', issuer: 'Udemy', date: language === 'it' ? '9 ottobre 2025 · 6,5 ore' : language === 'en' ? 'October 9, 2025 · 6.5 hours' : '9 octobre 2025 · 6,5 heures', file: 'node-express-mongodb.pdf' },
-    { title: language === 'it' ? 'One Million Prompters — Certificato di completamento' : language === 'en' ? 'One Million Prompters — Completion Certificate' : 'One Million Prompters — Certificat de réussite', issuer: language === 'it' ? 'Versione inglese' : language === 'en' ? 'English version' : 'Version anglaise', date: language === 'it' ? '13 giugno 2025' : language === 'en' ? 'June 13, 2025' : '13 juin 2025', file: 'one-million-prompters-en.pdf' },
-    { title: 'One Million Prompters — شهادة إتمام', issuer: language === 'it' ? 'Versione araba' : language === 'en' ? 'Arabic version' : 'Version arabe', date: language === 'it' ? 'Certificato in arabo' : language === 'en' ? 'Certificate in Arabic' : 'Certificat en arabe', file: 'one-million-prompters-ar.pdf' },
-    { title: 'JavaScript Essentials', issuer: 'Udemy', date: language === 'it' ? '13 giugno 2025 · 6,5 ore' : language === 'en' ? 'June 13, 2025 · 6.5 hours' : '13 juin 2025 · 6,5 heures', file: 'javascript-essentials.pdf' },
+  const certificates: { title: string; issuer: string; date: string; file?: string }[] = [
+    { title: 'Agentic AI Qualified', issuer: 'Cloud Champion · 157553381', date: language === 'it' ? '7 agosto 2025' : language === 'en' ? 'August 7, 2025' : '7 août 2025', file: 'cloud-champion-agentic-ai.pdf' },
+    { title: language === 'it' ? 'Certificato di Inglese B2' : language === 'en' ? 'B2 English Certificate' : 'Certificat d’anglais B2', issuer: 'Zefiro Sistemi e Formazione · Perugia', date: '2025' },
+    { title: '1 Million Prompters', issuer: 'Dubai Future Foundation · Dubai Centre for Artificial Intelligence', date: 'Prompt Engineering', file: 'one-million-prompters-en.pdf' },
   ]
   return (
     <>
@@ -555,15 +563,17 @@ function FormazioneSection() {
       </div>
       <div className="certificate-grid">
         {certificates.map(certificate => (
-          <article className="card certificate-card" key={certificate.file}>
+          <article className="card certificate-card" key={certificate.title}>
             <div>
               <span className="date">{certificate.date}</span>
               <h3>{certificate.title}</h3>
               <p>{certificate.issuer}</p>
             </div>
-            <a className="certificate-download" href={`${import.meta.env.BASE_URL}certificates/${certificate.file}`} download>
-              <Download size={16} /> {text.certificateDownload}
-            </a>
+            {certificate.file && (
+              <a className="certificate-download" href={`${import.meta.env.BASE_URL}certificates/${certificate.file}`} download>
+                <Download size={16} /> {text.certificateDownload}
+              </a>
+            )}
           </article>
         ))}
       </div>
@@ -580,8 +590,7 @@ function LingueSection() {
       <div className="language-grid">
         {text.items.map(item => (
           <article className="card language-card" key={item.name}>
-            <div><h2>{item.name}</h2><span>{item.level}</span></div>
-            <div className="language-bar"><span style={{ width: `${item.score}%` }} /></div>
+            <div><h2>{item.name}</h2><span className="language-level">{item.level}</span></div>
           </article>
         ))}
       </div>
@@ -607,8 +616,8 @@ function ContattiSection() {
           </div>
         </article>
         <div className="contact-links">
-          <a className="card contact-link" href="https://github.com/halaslama" target="_blank" rel="noreferrer"><Github size={20} /><div><span>GitHub</span><strong>github.com/halaslama</strong></div><ChevronRight size={17} /></a>
-          <a className="card contact-link" href="https://www.linkedin.com/in/hala-slama-b87505133" target="_blank" rel="noreferrer"><Linkedin size={20} /><div><span>{text.linkedinLabel}</span><strong>{text.professionalProfile}</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="https://github.com/halaslama" target="_blank" rel="noreferrer"><Github className="github-logo" size={20} /><div><span>GitHub</span><strong>github.com/halaslama</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="https://www.linkedin.com/in/hala-slama-b87505133" target="_blank" rel="noreferrer"><Linkedin className="linkedin-logo" size={20} /><div><span>{text.linkedinLabel}</span><strong>{text.professionalProfile}</strong></div><ChevronRight size={17} /></a>
           <a className="card contact-link" href={getCvUrl(language)} download><Download size={20} /><div><span>{text.curriculum}</span><strong>{text.downloadPdf}</strong></div><ChevronRight size={17} /></a>
         </div>
       </div>
