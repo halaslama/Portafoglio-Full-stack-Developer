@@ -219,7 +219,12 @@ function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: str
 function HomeSection() {
   const { language, projects: projectList } = useSite()
   const text = copy[language]
-  const featuredOrder = ['fiber-project-management', 'automazione-documentale-duvri', 'confronto-alert-epd']
+  const featuredOrder = [
+    'fiber-project-management',
+    'automazione-documentale-duvri',
+    'teamcar',
+    'portfolio-geometra',
+  ]
   const featured = projectList.filter(p =>
     featuredOrder.includes(p.slug)
   ).sort((a, b) => featuredOrder.indexOf(a.slug) - featuredOrder.indexOf(b.slug))
