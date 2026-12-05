@@ -268,8 +268,8 @@ function HomeSection() {
           <a href="#contatti">{text.home.allContacts} <ChevronRight size={16} /></a>
         </div>
         <div className="home-contact-links">
-          <a className="card contact-link" href="mailto:slamahala@pec.it"><Mail size={20} /><div><span>{text.home.emailLabel}</span><strong>slamahala@pec.it</strong></div><ChevronRight size={17} /></a>
-          <a className="card contact-link" href="tel:+393479510461"><Phone size={20} /><div><span>{text.home.phoneLabel}</span><strong>+39 347 951 0461</strong></div><ChevronRight size={17} /></a>
+          <a className="card contact-link" href="mailto:slamahala@gmail.com"><Mail size={20} /><div><span>{text.home.emailLabel}</span><strong>slamahala@gmail.com</strong></div></a>
+          <a className="card contact-link" href="tel:+393479510461"><Phone size={20} /><div><span>{text.home.phoneLabel}</span><strong>+39 347 951 0461</strong></div></a>
         </div>
       </section>
     </div>
@@ -615,9 +615,8 @@ function ContattiSection() {
           <h2>{text.headline}</h2>
           <p>{text.paragraph}</p>
           <div className="contact-actions">
-            <a className="primary-button" href="mailto:slamahala@pec.it"><Mail size={17} /> slamahala@pec.it</a>
+            <a className="primary-button" href="mailto:slamahala@gmail.com"><Mail size={17} /> slamahala@gmail.com</a>
             <a className="secondary-button" href="tel:+393479510461"><Phone size={17} /> +39 347 951 0461</a>
-            <a className="secondary-button" href="mailto:slamahala@gmail.com"><Mail size={17} /> slamahala@gmail.com</a>
           </div>
         </article>
         <div className="contact-links">

@@ -1145,6 +1145,22 @@ body,
   background-color: #2E7D4F !important;
 }
 
+.home-contact .contact-link {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.home-contact .contact-link:hover,
+.home-contact .contact-link:focus-visible {
+  background-color: #6D4840 !important;
+  border-color: #6D4840 !important;
+  color: #FFF8F3 !important;
+}
+
+.home-contact .contact-link:hover *,
+.home-contact .contact-link:focus-visible * {
+  color: #FFF8F3 !important;
+}
+
 .language-bar span {
   background-color: #6D4840 !important;
 }

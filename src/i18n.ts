@@ -154,7 +154,7 @@ export const copy: Record<Language, LocaleCopy> = {
       contactIntro: 'Per progetti web, automazioni Microsoft 365, Copilot e consulenza digitale.',
       allContacts: 'Tutti i contatti',
       aiCards: ['Agenti intelligenti', 'Automazioni', 'Analisi'],
-      emailLabel: 'Email PEC',
+      emailLabel: 'Email',
       phoneLabel: 'Telefono',
     },
     profile: {
@@ -294,7 +294,7 @@ export const copy: Record<Language, LocaleCopy> = {
       contactIntro: 'For web projects, Microsoft 365 automation, Copilot and digital consulting.',
       allContacts: 'All contact details',
       aiCards: ['Intelligent agents', 'Automation', 'Analytics'],
-      emailLabel: 'Certified email',
+      emailLabel: 'Email',
       phoneLabel: 'Phone',
     },
     profile: {
@@ -434,7 +434,7 @@ export const copy: Record<Language, LocaleCopy> = {
       contactIntro: 'Pour des projets web, l’automatisation Microsoft 365, Copilot et du conseil numérique.',
       allContacts: 'Toutes les coordonnées',
       aiCards: ['Agents intelligents', 'Automatisations', 'Analyse'],
-      emailLabel: 'E-mail certifié',
+      emailLabel: 'E-mail',
       phoneLabel: 'Téléphone',
     },
     profile: {
