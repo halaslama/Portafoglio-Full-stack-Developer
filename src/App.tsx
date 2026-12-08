@@ -528,9 +528,9 @@ function ProjectDetail({ slug }: { slug: string }) {
         </div>
         <div className="detail-actions">
           {project.github && <a className="secondary-button" href={project.github} target="_blank" rel="noreferrer"><Github className="github-logo" size={17} /> GitHub</a>}
-          {project.demo
+          {project.category !== 'Power Platform' && (project.demo
             ? <a className="secondary-button" href={project.demo} target="_blank" rel="noreferrer"><ExternalLink size={17} /> {text.openDemo}</a>
-            : <button className="secondary-button" disabled><ExternalLink size={17} /> {text.unavailableDemo}</button>}
+            : <button className="secondary-button" disabled><ExternalLink size={17} /> {text.unavailableDemo}</button>)}
         </div>
       </section>
     </div>
