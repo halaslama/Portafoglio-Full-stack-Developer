@@ -315,7 +315,7 @@ function ProfiloSection() {
 function CompetenzeSection() {
   const { language } = useSite()
   const text = copy[language]
-  const web = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'C#', 'Java', 'SQL', 'React', 'Node.js', 'Bootstrap', 'GitHub']
+  const web = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Python', 'C#', 'Java', 'SQL', 'React', 'Node.js', 'Bootstrap', 'GitHub']
   const microsoft = [
     'Power Apps (Canvas)', 'Power Automate Cloud', 'Power Automate Desktop', 'Power Pages',
     'Power BI', 'Dataverse', 'Power Fx', 'YAML', 'Copilot Studio', 'OCR & Document AI',
